@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YuanClub 不期而遇 | 奥克兰高品质社交与情感俱乐部</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 引入 Google Fonts: Noto Serif SC + Plus Jakarta Sans + Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060A26',
+                            900: '#0A113B',
+                            800: '#141E5A',
+                            600: '#3B4578',
+                            400: '#7B84AB',
+                        },
+                        brand: {
+                            pink: '#F02E8A',
+                            rose: '#FF4D94',
+                            purple: '#5B21B6',
+                            violet: '#43148E',
+                            bg: '#FAFAFC',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 24px 60px -15px rgba(10, 17, 59, 0.08)',
+                        'card': '0 10px 30px -10px rgba(10, 17, 59, 0.05)',
+                        'glow': '0 14px 32px -8px rgba(240, 46, 138, 0.32)',
+                        'glass': '0 16px 40px -10px rgba(10, 17, 59, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFC;
+            color: #0A113B;
+            overflow-x: hidden;
+        }
+
+        /* 品牌专属粉紫渐变 */
+        .brand-gradient {
+            background: linear-gradient(135deg, #F02E8A 0%, #6D28D9 60%, #43148E 100%);
+        }
+        
+        .brand-gradient-text {
+            background: linear-gradient(135deg, #F02E8A 0%, #5B21B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-border-gradient {
+            position: relative;
+            background: #FFFFFF;
+            border-radius: 1.75rem;
+        }
+        .brand-border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: -1.5px;
+            border-radius: 1.85rem;
+            padding: 1.5px;
+            background: linear-gradient(135deg, #F02E8A, #5B21B6);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* 浅色系微光背景氛围 */
+        .ambient-mesh {
+            background-image: 
+                radial-gradient(at 12% 8%, rgba(240, 46, 138, 0.075) 0px, transparent 48%),
+                radial-gradient(at 88% 15%, rgba(91, 33, 182, 0.075) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(240, 46, 138, 0.04) 0px, transparent 55%);
+        }
+
+        /* 毛玻璃导航栏与悬浮卡 */
+        .glass-nav {
+            background: rgba(250, 250, 252, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(10, 17, 59, 0.06);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+        }
+
+        /* 卡片悬浮微动效 */
+        .hover-lift {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 48px -15px rgba(10, 17, 59, 0.11);
+        }
+
+        /* 浮动微动画 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 6s ease-in-out 1.5s infinite;
+        }
+
+        /* 视图切换淡入动画 */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-view {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="ambient-mesh antialiased selection:bg-brand-pink/15 selection:text-brand-pink">
+
+    <!-- ==================== 顶部毛玻璃导航栏 ==================== -->
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 左侧 Brand Logo -->
+                <a href="#" onclick="switchView('home'); return false;" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-navy-900/5 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform duration-300">
+                        <svg viewBox="0 0 120 76" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ribbonPinkPurple" x1="8" y1="68" x2="112" y2="8" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FF3B8D"/>
+                                    <stop offset="52%" stop-color="#E61E7A"/>
+                                    <stop offset="100%" stop-color="#6B21A8"/>
+                                </linearGradient>
+                                <linearGradient id="ribbonPurplePink" x1="12" y1="10" x2="108" y2="68" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#4C1D95"/>
+                                    <stop offset="45%" stop-color="#9D174D"/>
+                                    <stop offset="78%" stop-color="#EC268F"/>
+                                    <stop offset="100%" stop-color="#3B0764"/>
+                                </linearGradient>
+                                <filter id="ribbonShadow" x="-10%" y="-10%" width="120%" height="120%">
+                                    <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0A113B" flood-opacity="0.18"/>
+                                </filter>
+                            </defs>
+                            <!-- 后层斜杠 -->
+                            <path d="M14 62 L106 14" stroke="url(#ribbonPinkPurple)" stroke-width="11.5" stroke-linecap="round"/>
+                            <!-- 左侧竖边 -->
+                            <path d="M14 14 L14 62" stroke="#EC268F" stroke-width="11.5" stroke-linecap="round"/>
+                            <!-- 右侧竖边 -->
+                            <path d="M106 14 L106 62" stroke="#581C87" stroke-width="11.5" stroke-linecap="round"/>
+                            <!-- 前层斜杠（带立体叠压阴影） -->
+                            <path d="M14 14 L106 62" stroke="url(#ribbonPurplePink)" stroke-width="11.5" stroke-linecap="round" filter="url(#ribbonShadow)"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-medium tracking-[0.28em] text-navy-600 leading-none mb-1">不期而遇</span>
+                        <span class="text-xl font-extrabold tracking-tight text-navy-900 leading-none">YuanClub</span>
+                    </div>
+                </a>
+
+                <!-- 中间导航锚点 -->
+                <nav id="desktop-nav" class="hidden md:flex items-center gap-8 text-[15px] font-medium text-navy-600">
+                    <a href="#events" onclick="navigateToSection('events')" class="hover:text-navy-900 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink hover:after:w-full after:transition-all">线下活动</a>
+                    <a href="#emotion" onclick="navigateToSection('emotion')" class="hover:text-navy-900 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink hover:after:w-full after:transition-all">情感专区</a>
+                    <a href="#membership" onclick="navigateToSection('membership')" class="hover:text-navy-900 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink hover:after:w-full after:transition-all">会员权益</a>
+                    <a href="#about" onclick="navigateToSection('about')" class="hover:text-navy-900 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-pink hover:after:w-full after:transition-all">关于我们</a>
+                </nav>
+
+                <!-- 右侧操作区 -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- 登录 / 会员中心按钮 -->
+                    <button id="nav-login-btn" onclick="openMemberLoginModal()" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 hover:text-brand-pink px-4 py-2.5 rounded-full hover:bg-navy-900/5 transition-all">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                        <span>登录 / 会员中心</span>
+                    </button>
+
+                    <!-- 返回主页按钮（仅在注册页显示） -->
+                    <button id="back-home-btn" onclick="switchView('home')" class="hidden text-sm font-semibold text-navy-700 hover:text-navy-900 px-4 py-2 rounded-full bg-white border border-navy-900/10 hover:border-navy-900/25 transition-all">
+                        ← 返回主页
+                    </button>
+
+                    <!-- 渐变主按钮：立即注册 -->
+                    <button id="nav-register-btn" onclick="switchView('register')" class="brand-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-glow hover:opacity-95 active:scale-[0.98] transition-all flex items-center gap-1.5">
+                        <span>立即注册</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- 移动端菜单按钮 -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-navy-900 hover:bg-navy-900/5 focus:outline-none" aria-label="打开菜单">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端下拉菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-navy-900/5 px-6 py-5 space-y-3">
+            <a href="#events" onclick="navigateToSection('events'); toggleMobileMenu()" class="block py-2 text-base font-medium text-navy-900 hover:text-brand-pink">线下活动</a>
+            <a href="#emotion" onclick="navigateToSection('emotion'); toggleMobileMenu()" class="block py-2 text-base font-medium text-navy-900 hover:text-brand-pink">情感专区</a>
+            <a href="#membership" onclick="navigateToSection('membership'); toggleMobileMenu()" class="block py-2 text-base font-medium text-navy-900 hover:text-brand-pink">会员权益</a>
+            <a href="#about" onclick="navigateToSection('about'); toggleMobileMenu()" class="block py-2 text-base font-medium text-navy-900 hover:text-brand-pink">关于我们</a>
+            <div class="pt-3 border-t border-navy-900/5 grid grid-cols-2 gap-3">
+                <button onclick="openMemberLoginModal(); toggleMobileMenu()" class="py-3 rounded-2xl border border-navy-900/15 text-navy-900 font-semibold text-sm">
+                    会员中心登录
+                </button>
+                <button onclick="switchView('register'); toggleMobileMenu()" class="brand-gradient text-white font-semibold py-3 rounded-2xl shadow-glow text-sm">
+                    立即注册会员
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!--                       视图 1：主站内容 (HOME VIEW)                     -->
+    <!-- ===================================================================== -->
+    <main id="home-view" class="animate-view">
+
+        <!-- ==================== 1. SPLIT HERO 左右分栏首屏 ==================== -->
+        <section class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+            <!-- 背景柔光光晕 -->
+            <div class="absolute -top-24 right-[5%] w-96 h-96 rounded-full bg-brand-pink/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute top-40 -left-20 w-80 h-80 rounded-full bg-brand-purple/10 blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <!-- 桌面端 12 列网格：左 6 右 6 -->
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    
+                    <!-- 左侧 6 列：核心品牌主张与信任背书 -->
+                    <div class="lg:col-span-6 text-left">
+                        <!-- 顶部胶囊徽章 -->
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-navy-900/10 shadow-sm mb-7">
+                            <span class="w-2 h-2 rounded-full brand-gradient animate-pulse"></span>
+                            <span class="text-xs font-semibold tracking-wider text-navy-800">AUCKLAND · 新西兰奥克兰实名制高品质社交空间</span>
+                        </div>
+
+                        <!-- 大气主标题（衬线 + 无衬线混排） -->
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-navy-900 tracking-tight leading-[1.22] mb-6">
+                            在南半球的晚风里，<br>
+                            与同频的灵魂<span class="font-sans font-extrabold brand-gradient-text">不期而遇</span>
+                        </h1>
+
+                        <!-- 副标题 -->
+                        <p class="text-base sm:text-[17px] text-navy-600 leading-relaxed mb-9 max-w-xl">
+                            专为奥克兰华人打造的高质感线下社交与情感成长俱乐部。告别无效左滑与喧嚣酒吧，用一场港湾游艇日落、山顶咖啡或深度沙龙，开启真诚连接。
+                        </p>
+
+                        <!-- 双行动按钮 -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-11">
+                            <button onclick="switchView('register')" class="brand-gradient text-white font-semibold px-7 py-4 rounded-2xl shadow-glow hover:opacity-95 active:scale-[0.99] transition-all text-base flex items-center justify-center gap-2">
+                                <span>开启我的缘分之旅</span>
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </button>
+                            <a href="#events" class="bg-white text-navy-900 font-semibold px-7 py-4 rounded-2xl border border-navy-900/12 hover:border-brand-pink/40 hover:bg-brand-pink/[0.02] transition-all text-base flex items-center justify-center gap-2 shadow-card">
+                                <span>探索本周奥克兰活动</span>
+                                <i data-lucide="calendar-heart" class="w-4 h-4 text-brand-pink"></i>
+                            </a>
+                        </div>
+
+                        <!-- 底部社会信任背书栏 -->
+                        <div class="pt-7 border-t border-navy-900/10 flex flex-col sm:flex-row sm:items-center gap-4">
+                            <!-- 真实感头像堆叠 -->
+                            <div class="flex items-center -space-x-3 shrink-0">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="会员头像" onerror="this.style.display='none'" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="会员头像" onerror="this.style.display='none'" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" alt="会员头像" onerror="this.style.display='none'" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="会员头像" onerror="this.style.display='none'" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
+                                <div class="w-10 h-10 rounded-full brand-gradient text-white border-2 border-white flex items-center justify-center text-[11px] font-bold shadow-sm">
+                                    1.2k+
+                                </div>
+                            </div>
+                            <div class="text-xs sm:text-[13px] text-navy-600 leading-snug">
+                                <div class="font-bold text-navy-900">1,280+ 奥克兰认证会员 · 94% 活动好评率</div>
+                                <div class="text-navy-500 mt-0.5">100% 实名与学历 / 职业双重人工核验</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧 6 列：Bento 错落视觉拼贴画廊 -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative mx-auto max-w-xl py-4 sm:px-4">
+                            
+                            <!-- 右上角悬浮微型动态提示气泡 -->
+                            <div class="animate-float-slow glass-card rounded-2xl px-4 py-3 shadow-glass flex items-center gap-3 z-30 relative sm:absolute sm:-top-2 sm:right-0 mb-4 sm:mb-0 max-w-xs ml-auto">
+                                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                                </span>
+                                <p class="text-xs font-medium text-navy-800">
+                                    <span class="font-bold text-navy-900">刚刚</span> · 北岸 Chloe 报名了周日 Mt Eden 晨间徒步
+                                </p>
+                            </div>
+
+                            <!-- 主视觉大图卡片（奥克兰海港晚宴与都市氛围） -->
+                            <div class="relative rounded-[2rem] overflow-hidden shadow-soft border border-white bg-gradient-to-br from-rose-100 via-purple-100 to-indigo-100 aspect-[4/3] sm:aspect-[16/13]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1200&q=85" 
+                                    alt="奥克兰海港都市日落" 
+                                    onerror="this.style.opacity='0'"
+                                    class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                                >
+                                <!-- 柔和底部渐变遮罩，确保文字清晰可读 -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/15 to-transparent"></div>
+
+                                <!-- 顶部海港定位角标 -->
+                                <div class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-xs font-bold text-navy-900 flex items-center gap-1.5 shadow-sm">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-pink"></i>
+                                    <span>Auckland Harbour · 36.8485° S</span>
+                                </div>
+
+                                <!-- 右下角叠加悬浮毛玻璃卡片：本周六 Viaduct Harbour -->
+                                <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-glass sm:absolute sm:bottom-5 sm:right-5 sm:left-24 m-4 sm:m-0 z-20">
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-pink/15 text-brand-pink">
+                                            本周六 · 19:30
+                                        </span>
+                                        <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                                            仅剩 3 席
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div>
+                                            <h3 class="text-sm sm:text-base font-extrabold text-navy-900">Viaduct Harbour 日落微醺夜</h3>
+                                            <p class="text-xs text-navy-600 mt-0.5">海港游艇码头私享露台 · 12人男女1:1精品局</p>
+                                        </div>
+                                        <button onclick="openEventModal(1)" class="shrink-0 w-9 h-9 rounded-xl brand-gradient text-white flex items-center justify-center shadow-glow hover:scale-105 transition-transform" title="立即预约">
+                                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 左下角悬浮卡片：同频匹配指数 96% -->
+                            <div class="animate-float-delayed glass-card rounded-2xl p-4 shadow-glass flex items-center gap-3.5 z-30 relative sm:absolute sm:-bottom-5 sm:-left-3 mt-4 sm:mt-0 max-w-xs border border-brand-pink/20">
+                                <div class="w-11 h-11 rounded-xl brand-gradient flex items-center justify-center text-white shrink-0 shadow-glow">
+                                    <svg viewBox="0 0 120 76" class="w-7 h-5" fill="none">
+                                        <path d="M14 62 L106 14" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-opacity="0.7"/>
+                                        <path d="M14 14 L14 62 M106 14 L106 62 M14 14 L106 62" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs font-extrabold brand-gradient-text">同频匹配指数 96%</span>
+                                    </div>
+                                    <p class="text-[11px] font-medium text-navy-700 mt-0.5">金融 / 科技 / 设计与建筑圈层</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 线下活动 (6张奥克兰本地精选卡片) ==================== -->
+        <section id="events" class="py-20 bg-white/75 border-y border-navy-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- 标题与筛选栏 -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase brand-gradient-text">OFFLINE EVENTS · AUCKLAND</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">近期奥克兰精选线下活动</h2>
+                        <p class="text-navy-600 mt-2 text-sm sm:text-base">严控人数与男女均衡比例，主理人全程在场破冰，让每一次相遇松弛自然。</p>
+                    </div>
+
+                    <!-- 5大分类筛选标签 -->
+                    <div id="event-filters" class="flex flex-wrap gap-2">
+                        <button onclick="filterEvents('all', this)" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-navy-900 text-white transition-all">全部活动 (6)</button>
+                        <button onclick="filterEvents('drinks', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">微醺社交</button>
+                        <button onclick="filterEvents('outdoor', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">户外轻运动</button>
+                        <button onclick="filterEvents('art', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">艺术与读书</button>
+                        <button onclick="filterEvents('dinner', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">主题晚宴</button>
+                    </div>
+                </div>
+
+                <!-- 6张活动卡片网格 -->
+                <div id="events-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 由 JS 动态渲染 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 情感专区 (专栏 + 问答墙 + 恋爱人格测评) ==================== -->
+        <section id="emotion" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase brand-gradient-text">EMOTIONAL SALON & INSIGHTS</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">情感专区 · 深度专栏与城市心事</h2>
+                        <p class="text-navy-600 mt-2 text-sm sm:text-base">在南半球的独处与相逢之间，探索更健康、更有温度的亲密关系。</p>
+                    </div>
+                    <!-- 触发3题恋爱人格测试 CTA -->
+                    <button onclick="openPersonalityQuiz()" class="self-start md:self-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white border border-brand-pink/30 text-navy-900 font-semibold text-sm shadow-card hover:border-brand-pink hover:bg-brand-pink/[0.03] transition-all">
+                        <span class="w-7 h-7 rounded-xl brand-gradient text-white flex items-center justify-center">
+                            <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                        </span>
+                        <span>30秒测测你的「奥克兰恋爱人格」</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-brand-pink"></i>
+                    </button>
+                </div>
+
+                <!-- 模块 ①：3篇深度情感专栏卡片 -->
+                <div class="grid md:grid-cols-3 gap-7 mb-12">
+                    <!-- 专栏 1 -->
+                    <article onclick="openArticleModal(0)" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-navy-900/5 shadow-card hover-lift group flex flex-col justify-between">
+                        <div>
+                            <div class="h-44 overflow-hidden relative bg-rose-50">
+                                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="亲密关系" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-xs font-bold text-brand-pink">亲密关系观察</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="text-xs text-navy-400 mb-2">主理人手记 · 阅读约 4 分钟</div>
+                                <h3 class="text-lg font-bold text-navy-900 group-hover:text-brand-pink transition-colors leading-snug mb-2.5">
+                                    在奥克兰快节奏与慢生活之间，如何建立深度亲密关系？
+                                </h3>
+                                <p class="text-xs text-navy-600 leading-relaxed line-clamp-3">
+                                    白天在 CBD 高效工作，傍晚独自驾车跨过海港大桥。高独立性的海外生活里，我们该如何卸下“什么都能自己搞定”的盔甲，允许另一个人走进来？
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-bold text-navy-900">
+                            <span class="group-hover:text-brand-pink transition-colors">阅读全文 →</span>
+                            <span class="text-navy-400 font-normal">1,420 次阅读</span>
+                        </div>
+                    </article>
+
+                    <!-- 专栏 2 -->
+                    <article onclick="openArticleModal(1)" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-navy-900/5 shadow-card hover-lift group flex flex-col justify-between">
+                        <div>
+                            <div class="h-44 overflow-hidden relative bg-purple-50">
+                                <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80" alt="约会破冰" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-xs font-bold text-brand-purple">约会心理学</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="text-xs text-navy-400 mb-2">特邀咨询师专栏 · 阅读约 3 分钟</div>
+                                <h3 class="text-lg font-bold text-navy-900 group-hover:text-brand-purple transition-colors leading-snug mb-2.5">
+                                    从“搭子”到伴侣：高质量约会的 5 个破冰信号
+                                </h3>
+                                <p class="text-xs text-navy-600 leading-relaxed line-clamp-3">
+                                    一起徒步、一起探店却始终停留在“饭搭子”阶段？识别初见时的有效情绪共振点，让好感从礼貌寒暄自然升温为双向奔赴。
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-bold text-navy-900">
+                            <span class="group-hover:text-brand-purple transition-colors">阅读全文 →</span>
+                            <span class="text-navy-400 font-normal">986 次阅读</span>
+                        </div>
+                    </article>
+
+                    <!-- 专栏 3 -->
+                    <article onclick="openArticleModal(2)" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-navy-900/5 shadow-card hover-lift group flex flex-col justify-between">
+                        <div>
+                            <div class="h-44 overflow-hidden relative bg-indigo-50">
+                                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="自我边界" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-xs font-bold text-indigo-700">成长与边界</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="text-xs text-navy-400 mb-2">城市心理档案 · 阅读约 5 分钟</div>
+                                <h3 class="text-lg font-bold text-navy-900 group-hover:text-brand-pink transition-colors leading-snug mb-2.5">
+                                    海外华人的孤独感与自我边界：先成为完整的自己
+                                </h3>
+                                <p class="text-xs text-navy-600 leading-relaxed line-clamp-3">
+                                    在异国他乡，我们容易因为渴望陪伴而妥协底线，也容易因为害怕受伤而过度封闭。如何建立“亲密而有间”的健康依恋模式？
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-bold text-navy-900">
+                            <span class="group-hover:text-brand-pink transition-colors">阅读全文 →</span>
+                            <span class="text-navy-400 font-normal">1,190 次阅读</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 模块 ② & ③：匿名树洞与情感问答墙 + 1v1 咨询测评横幅 -->
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- 左侧 8 列：奥克兰会员情感问答墙 -->
+                    <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-navy-900/5 shadow-soft">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-navy-900 flex items-center gap-2">
+                                    <span>💬 匿名树洞与情感问答墙</span>
+                                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-pink/10 text-brand-pink">Auckland 真实热议</span>
+                                </h3>
+                                <p class="text-xs text-navy-500 mt-1">来自奥克兰认证会员的匿名心事，情感导师与高赞会员温暖解答</p>
+                            </div>
+                        </div>
+
+                        <!-- 问答列表 -->
+                        <div id="qa-wall-list" class="space-y-4 mb-6">
+                            <!-- 由 JS 渲染并支持实时发布新心事与点赞 -->
+                        </div>
+
+                        <!-- 现场发布匿名心事输入框 -->
+                        <form onsubmit="handlePostQuestion(event)" class="pt-4 border-t border-navy-900/5 flex flex-col sm:flex-row gap-3">
+                            <input id="new-qa-input" type="text" required placeholder="匿名写下你的感情困惑或奥克兰约会观察（例如：北岸和南区异地恋怎么破？）..." class="flex-1 bg-brand-bg text-sm px-4 py-3 rounded-2xl border border-navy-900/10 focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                            <button type="submit" class="px-6 py-3 rounded-2xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors shrink-0 flex items-center justify-center gap-1.5">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>匿名投递上墙</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 右侧 4 列：1v1 情感咨询与脱单力测评卡片 -->
+                    <div class="lg:col-span-4 rounded-3xl p-7 sm:p-8 border border-brand-pink/15 shadow-soft flex flex-col justify-between relative overflow-hidden" style="background: linear-gradient(155deg, #FFFFFF 0%, #FFF2F8 55%, #F3E8FF 100%);">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold brand-gradient text-white mb-4">
+                                1v1 情感实验室
+                            </span>
+                            <h3 class="font-serif text-2xl font-bold text-navy-900 leading-snug mb-3">
+                                测测你在奥克兰的<br>“恋爱人格与社交频率”
+                            </h3>
+                            <p class="text-xs sm:text-sm text-navy-600 leading-relaxed mb-6">
+                                只需回答 3 个关于周末生活方式与约会偏好的小问题，即刻生成你的专属恋爱画像，并匹配最适合你的奥克兰线下局。
+                            </p>
+
+                            <div class="space-y-2.5 text-xs text-navy-800 bg-white/80 backdrop-blur rounded-2xl p-4 border border-white mb-6">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-pink shrink-0"></i>
+                                    <span>分析你的亲密关系依恋类型</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-pink shrink-0"></i>
+                                    <span>推荐最易产生火花的奥克兰约会地标</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-pink shrink-0"></i>
+                                    <span>可预约情感导师 20 分钟 1v1 免费复盘</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="openPersonalityQuiz()" class="w-full py-4 rounded-2xl brand-gradient text-white font-bold text-sm shadow-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <span>立即开始 3 题测评</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 会员权益 (三档对比 + 6大特权宫格) ==================== -->
+        <section id="membership" class="py-20 bg-white/75 border-y border-navy-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold tracking-widest uppercase brand-gradient-text">MEMBERSHIP & PRIVILEGES</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">会员权益与准入方案</h2>
+                    <p class="text-navy-600 mt-3 text-sm sm:text-base">
+                        适度门槛与人工审核，只为让每一次赴约都安心、真诚、同频。所有价格均为新西兰元 (NZD)。
+                    </p>
+                </div>
+
+                <!-- 三档会员方案卡片 -->
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch mb-20">
+                    <!-- 方案 1：基础体验卡 Free -->
+                    <div class="bg-white rounded-3xl p-8 border border-navy-900/10 shadow-card flex flex-col justify-between hover-lift">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-base font-bold text-navy-800">基础体验卡</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-navy-900/5 text-navy-600">实名准入</span>
+                            </div>
+                            <div class="flex items-baseline gap-1.5 mb-3">
+                                <span class="text-4xl font-extrabold text-navy-900">Free</span>
+                                <span class="text-xs text-navy-400">/ 实名审核通过永久有效</span>
+                            </div>
+                            <p class="text-xs text-navy-600 mb-6 pb-6 border-b border-navy-900/5">
+                                适合刚来到奥克兰或希望先体验高质量线下主题小聚的新朋友。
+                            </p>
+                            <ul class="space-y-3.5 text-sm text-navy-800">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                    <span>专属实名认证基础电子会员卡</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                    <span>按次报名参与奥克兰常规线下活动</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                    <span>参与情感专区问答互动与测试</span>
+                                </li>
+                                <li class="flex items-start gap-2.5 text-navy-400">
+                                    <i data-lucide="minus" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                                    <span>不含主理人 1v1 同频嘉宾引荐</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="selectTierAndRegister('基础体验卡 (Free)')" class="mt-8 w-full py-3.5 rounded-2xl border border-navy-900/15 text-navy-900 font-semibold text-sm hover:bg-navy-900 hover:text-white transition-all">
+                            免费申请基础体验卡
+                        </button>
+                    </div>
+
+                    <!-- 方案 2：挚友月卡 NZ$49 (居中推荐高亮) -->
+                    <div class="brand-border-gradient p-8 shadow-soft flex flex-col justify-between hover-lift relative">
+                        <div class="absolute -top-3.5 right-6 brand-gradient text-white text-xs font-bold px-4 py-1 rounded-full shadow-glow">
+                            最受欢迎 · 84% 会员之选
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-base font-bold brand-gradient-text">挚友月卡 Select</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-pink/10 text-brand-pink">双重认证徽章</span>
+                            </div>
+                            <div class="flex items-baseline gap-1.5 mb-3">
+                                <span class="text-4xl font-extrabold text-navy-900">NZ$49</span>
+                                <span class="text-xs font-medium text-navy-600">/ 月 (可随时暂停)</span>
+                            </div>
+                            <p class="text-xs text-navy-600 mb-6 pb-6 border-b border-navy-900/5">
+                                为认真寻找灵魂伴侣与高质量社交圈的奥克兰都市青年量身打造。
+                            </p>
+                            <ul class="space-y-3.5 text-sm text-navy-900 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                    <span>学历 + 职业双重认证专属勋章</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                    <span>所有热门活动提前 48 小时优先锁座</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                    <span>每月 2 次主理人精准同频嘉宾定向推荐</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                    <span>奥克兰 20+ 合作咖啡馆与酒廊 85 折礼遇</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="selectTierAndRegister('挚友月卡 (NZ$49/月)')" class="mt-8 w-full py-3.5 rounded-2xl brand-gradient text-white font-semibold text-sm shadow-glow hover:opacity-95 transition-all">
+                            开通挚友月卡并注册
+                        </button>
+                    </div>
+
+                    <!-- 方案 3：尊享季卡 NZ$129 -->
+                    <div class="bg-white rounded-3xl p-8 border border-navy-900/10 shadow-card flex flex-col justify-between hover-lift">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-base font-bold text-navy-900">尊享季卡 Privé</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-brand-purple">含 1v1 导师复盘</span>
+                            </div>
+                            <div class="flex items-baseline gap-1.5 mb-3">
+                                <span class="text-4xl font-extrabold text-navy-900">NZ$129</span>
+                                <span class="text-xs font-medium text-navy-600">/ 季 (立省 NZ$18)</span>
+                            </div>
+                            <p class="text-xs text-navy-600 mb-6 pb-6 border-b border-navy-900/5">
+                                适合工作繁忙、希望获得深度情感梳理与高定约会策划的职场精英。
+                            </p>
+                            <ul class="space-y-3.5 text-sm text-navy-800">
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-purple shrink-0 mt-0.5"></i>
+                                    <span>包含挚友月卡全部核心权益</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-purple shrink-0 mt-0.5"></i>
+                                    <span>每季 1 次资深情感导师 1v1 深度画像与复盘</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-purple shrink-0 mt-0.5"></i>
+                                    <span>Waiheke 酒庄 / 游艇季度闭门私宴优先受邀</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i data-lucide="check" class="w-4 h-4 text-brand-purple shrink-0 mt-0.5"></i>
+                                    <span>支持“隐私隐身模式”，仅对双向心动可见</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="selectTierAndRegister('尊享季卡 (NZ$129/季)')" class="mt-8 w-full py-3.5 rounded-2xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition-all">
+                            选择尊享季卡并注册
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6大核心会员特权宫格 -->
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-10">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900">YuanClub 六大核心会员特权</h3>
+                        <p class="text-xs sm:text-sm text-navy-500 mt-1">从线上筛选到线下赴约，全方位守护你的社交体验</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-navy-900/5 shadow-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-pink-50 text-brand-pink flex items-center justify-center shrink-0">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-navy-900 mb-1">实名双重认证</h4>
+                                <p class="text-xs text-navy-600 leading-relaxed">人工核验身份、学历或新西兰本地职业背景，从源头杜绝虚假资料与非单身人士。</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-navy-900/5 shadow-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-purple-50 text-brand-purple flex items-center justify-center shrink-0">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-navy-900 mb-1">精准同频算法</h4>
+                                <p class="text-xs text-navy-600 leading-relaxed">结合生活作息、奥克兰常驻区域、价值观与恋爱人格，科学匹配高契合度伙伴。</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-navy-900/5 shadow-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="ticket" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-navy-900 mb-1">专属活动优先席位</h4>
+                                <p class="text-xs text-navy-600 leading-relaxed">热门微醺局与游艇出海往往数小时售罄，认证会员享有提前 48 小时锁座通道。</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-navy-900/5 shadow-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="coffee" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-navy-900 mb-1">奥克兰合作商户 85 折</h4>
+                                <p class="text-xs text-navy-600 leading-relaxed">出示电子会员卡，即享 Ponsonby、CBD、Takapuna 20+ 精选咖啡厅与酒廊专属折扣。</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-navy-900/5 shadow-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-navy-900 mb-1">情感导师 1v1 复盘</h4>
+                                <p class="text-xs text-navy-600 leading-relaxed">约会后不知如何推进关系？主理人与心理咨询师提供客观温和的沟通建议。</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-navy-900/5 shadow-card flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="eye-off" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-navy-900 mb-1">隐私保护隐身模式</h4>
+                                <p class="text-xs text-navy-600 leading-relaxed">可屏蔽同公司或特定圈层熟人，资料绝不公开检索，保护职场与个人边界。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 关于我们 (品牌故事 + 4大里程碑 + 3步审核 + 常驻空间) ==================== -->
+        <section id="about" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <!-- 上半部分：品牌故事 + 4项数据里程碑 -->
+                <div class="bg-white rounded-[2rem] p-8 sm:p-12 lg:p-14 border border-navy-900/5 shadow-soft">
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="text-xs font-bold tracking-widest uppercase brand-gradient-text">OUR STORY · AUCKLAND</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 mb-5 leading-tight">
+                                两条轨迹在奥克兰交汇，<br>便成了“不期而遇”
+                            </h2>
+                            <p class="text-navy-600 text-sm sm:text-base leading-relaxed mb-4">
+                                我们的标志由<strong>品红与紫罗兰双色交织的无限丝带</strong>构成——象征着原本在北岸、中区或东区各自忙碌的两个灵魂，打破孤岛般的海外生活半径，在恰到好处的时刻温柔相遇。
+                            </p>
+                            <p class="text-navy-600 text-sm sm:text-base leading-relaxed mb-8">
+                                不同于传统相亲机构的尴尬盘问，也不像喧闹夜店的转瞬即逝，YuanClub 致力于为奥克兰华人搭建一座有审美、有分寸、可信赖的线下客厅。
+                            </p>
+
+                            <!-- 4项核心数据里程碑 -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-navy-900/10">
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold brand-gradient-text">160+</div>
+                                    <div class="text-xs text-navy-600 mt-1">累计举办线下活动</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">210+</div>
+                                    <div class="text-xs text-navy-600 mt-1">成功促成牵手伴侣</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">5 大区</div>
+                                    <div class="text-xs text-navy-600 mt-1">覆盖奥克兰全城</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0 广告</div>
+                                    <div class="text-xs text-navy-600 mt-1">纯净无商业推销社区</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：奥克兰常驻空间卡片 -->
+                        <div class="lg:col-span-5">
+                            <div class="rounded-3xl overflow-hidden border border-navy-900/5 shadow-card bg-brand-bg">
+                                <div class="h-52 relative overflow-hidden bg-indigo-100">
+                                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="奥克兰会员沙龙空间" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/65 to-transparent"></div>
+                                    <div class="absolute bottom-4 left-5 text-white">
+                                        <span class="text-[11px] uppercase tracking-wider opacity-85">AUCKLAND LOUNGE</span>
+                                        <h4 class="text-lg font-bold">奥克兰线下沙龙常驻据点</h4>
+                                    </div>
+                                </div>
+                                <div class="p-6 space-y-3 text-xs text-navy-700">
+                                    <div class="flex items-start gap-2.5">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-pink shrink-0 mt-0.5"></i>
+                                        <span><strong>中区客厅：</strong>Suite 402, Shortland Street, Auckland CBD（近 Britomart 交通枢纽）</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5">
+                                        <i data-lucide="compass" class="w-4 h-4 text-brand-purple shrink-0 mt-0.5"></i>
+                                        <span><strong>北岸据点：</strong>Hurstmere Road, Takapuna Beach 合作海景咖啡沙龙</span>
+                                    </div>
+                                    <div class="flex items-start gap-2.5">
+                                        <i data-lucide="clock" class="w-4 h-4 text-navy-600 shrink-0 mt-0.5"></i>
+                                        <span><strong>接待时间：</strong>周三至周日 13:00 - 21:00（会员预约制到访）</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下半部分：3步严苛入驻审核流程展示 -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-3xl p-7 border border-navy-900/5 shadow-card">
+                        <div class="w-10 h-10 rounded-2xl brand-gradient text-white font-extrabold text-sm flex items-center justify-center mb-4 shadow-glow">01</div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">在线提交会员画像</h3>
+                        <p class="text-xs sm:text-sm text-navy-600 leading-relaxed">
+                            填写你的奥克兰常驻区域、教育/职业领域与生活兴趣偏好，生成待激活电子会员卡。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-7 border border-navy-900/5 shadow-card">
+                        <div class="w-10 h-10 rounded-2xl brand-gradient text-white font-extrabold text-sm flex items-center justify-center mb-4 shadow-glow">02</div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">人工核验与轻量沟通</h3>
+                        <p class="text-xs sm:text-sm text-navy-600 leading-relaxed">
+                            主理人会在 24 小时内联系你，核验身份真实性与单身状态，确保圈层真诚可靠。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-7 border border-navy-900/5 shadow-card">
+                        <div class="w-10 h-10 rounded-2xl brand-gradient text-white font-extrabold text-sm flex items-center justify-center mb-4 shadow-glow">03</div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-2">激活会籍并开启赴约</h3>
+                        <p class="text-xs sm:text-sm text-navy-600 leading-relaxed">
+                            正式解锁奥克兰精选活动席位与同频推荐，在轻松自然的线下场景中遇见对的人。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!--                 视图 2：会员注册独立页面 (REGISTER VIEW)               -->
+    <!-- ===================================================================== -->
+    <section id="register-view" class="hidden py-12 sm:py-16 animate-view">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 顶部返回与标题 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                <div>
+                    <button onclick="switchView('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-600 hover:text-brand-pink transition-colors mb-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>返回首页</span>
+                    </button>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">申请加入 YuanClub 会员</h1>
+                    <p class="text-sm sm:text-base text-navy-600 mt-1.5">完善以下信息，实时生成您的奥克兰专属电子会员卡。</p>
+                </div>
+                <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-navy-900/10 shadow-sm text-xs font-semibold text-navy-700">
+                    <i data-lucide="lock" class="w-4 h-4 text-emerald-600"></i>
+                    <span>资料仅用于主理人内部核验，严格保密</span>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- 左侧 7 列：完整注册表单 -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-navy-900/5 shadow-soft">
+                    <form id="member-register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-7">
+                        <!-- 分区 1：基本资料与奥克兰所在区域 -->
+                        <div>
+                            <h3 class="text-base font-bold text-navy-900 flex items-center gap-2.5 mb-4">
+                                <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs flex items-center justify-center">1</span>
+                                <span>基本资料与常驻区域</span>
+                            </h3>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">常用昵称 / 英文名 *</label>
+                                    <input type="text" id="reg-name" required oninput="updateLiveCard()" placeholder="例如：Chloe / 顾先生" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">性别 *</label>
+                                    <select id="reg-gender" onchange="updateLiveCard()" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                        <option value="女生 · Female">女生 · Female</option>
+                                        <option value="男生 · Male">男生 · Male</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">出生年份区间 *</label>
+                                    <select id="reg-year" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                        <option value="2000 - 2004">2000 - 2004 年</option>
+                                        <option value="1995 - 1999" selected>1995 - 1999 年</option>
+                                        <option value="1990 - 1994">1990 - 1994 年</option>
+                                        <option value="1985 - 1989">1985 - 1989 年</option>
+                                        <option value="1984 及以前">1984 年及以前</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">奥克兰所在区域 *</label>
+                                    <select id="reg-area" onchange="updateLiveCard()" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                        <option value="北岸 North Shore">北岸 North Shore</option>
+                                        <option value="中区 Central" selected>中区 Central</option>
+                                        <option value="东区 East">东区 East</option>
+                                        <option value="西区 West">西区 West</option>
+                                        <option value="南区 South">南区 South</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 分区 2：职业与学历背景 -->
+                        <div class="pt-5 border-t border-navy-900/5">
+                            <h3 class="text-base font-bold text-navy-900 flex items-center gap-2.5 mb-4">
+                                <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs flex items-center justify-center">2</span>
+                                <span>职业与学历背景</span>
+                            </h3>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">职业方向 / 在读专业 *</label>
+                                    <input type="text" id="reg-job" required oninput="updateLiveCard()" placeholder="例如：建筑设计师 / 金融分析" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">最高学历 *</label>
+                                    <select id="reg-edu" onchange="updateLiveCard()" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                        <option value="博士 PhD">博士 PhD</option>
+                                        <option value="硕士 Master" selected>硕士 Master</option>
+                                        <option value="本科 Bachelor">本科 Bachelor</option>
+                                        <option value="大专 Diploma">大专 Diploma</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">微信号 (WeChat ID) 或 新西兰手机号 (+64) *</label>
+                                    <input type="text" id="reg-contact" required placeholder="用于发送电子邀请函及主理人实名核验" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 分区 3：兴趣标签、期望认识的人 & 会员等级 -->
+                        <div class="pt-5 border-t border-navy-900/5">
+                            <h3 class="text-base font-bold text-navy-900 flex items-center gap-2.5 mb-4">
+                                <span class="w-6 h-6 rounded-full brand-gradient text-white text-xs flex items-center justify-center">3</span>
+                                <span>兴趣偏好与会员方案选择</span>
+                            </h3>
+
+                            <div class="mb-4">
+                                <label class="block text-xs font-semibold text-navy-800 mb-2">兴趣标签（点击可多选）</label>
+                                <div class="flex flex-wrap gap-2" id="interest-tags">
+                                    <button type="button" onclick="toggleTag(this)" class="tag-pill active px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-pink/10 text-brand-pink border border-brand-pink/30 transition-all">🍷 微醺酒廊</button>
+                                    <button type="button" onclick="toggleTag(this)" class="tag-pill active px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-pink/10 text-brand-pink border border-brand-pink/30 transition-all">☕️ 精品咖啡</button>
+                                    <button type="button" onclick="toggleTag(this)" class="tag-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-bg text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">🥾 海岸与山顶徒步</button>
+                                    <button type="button" onclick="toggleTag(this)" class="tag-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-bg text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">⛵️ 帆船与出海</button>
+                                    <button type="button" onclick="toggleTag(this)" class="tag-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-bg text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">🎨 艺术展与阅读</button>
+                                    <button type="button" onclick="toggleTag(this)" class="tag-pill px-3.5 py-2 rounded-xl text-xs font-medium bg-brand-bg text-navy-600 border border-navy-900/10 hover:border-navy-900/30 transition-all">🎾 网球与高尔夫</button>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="block text-xs font-semibold text-navy-800 mb-1.5">期望认识的人（选填）</label>
+                                <textarea id="reg-expectation" rows="2" placeholder="描述一下你欣赏的性格特质或理想中的周末相处模式..." class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:bg-white focus:border-brand-pink transition-all"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-navy-800 mb-1.5">选择的会员等级</label>
+                                <select id="reg-tier" onchange="updateLiveCard()" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm font-semibold text-navy-900 focus:outline-none focus:bg-white focus:border-brand-pink transition-all">
+                                    <option value="基础体验卡 (Free)">基础体验卡 (Free)</option>
+                                    <option value="挚友月卡 (NZ$49/月)" selected>挚友月卡 Select (NZ$49 / 月) · 推荐</option>
+                                    <option value="尊享季卡 (NZ$129/季)">尊享季卡 Privé (NZ$129 / 季)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full brand-gradient text-white font-bold py-4 rounded-2xl shadow-glow hover:opacity-95 active:scale-[0.99] transition-all text-base flex items-center justify-center gap-2">
+                                <span>提交申请并生成电子会员卡</span>
+                                <i data-lucide="badge-check" class="w-5 h-5"></i>
+                            </button>
+                            <p class="text-[11px] text-navy-400 text-center mt-3">
+                                提交无需当场扣费，主理人核验通过后为您正式激活会籍。仅限 18 周岁以上单身人士申请。
+                            </p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 右侧 5 列：实时动态生成的【YuanClub 专属电子会员卡】 -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-navy-500">LIVE DIGITAL PASS · 实时电子会员卡</span>
+                        <span class="text-[11px] font-semibold text-brand-pink">随输入实时同步</span>
+                    </div>
+
+                    <!-- 高级质感粉紫渐变与午夜蓝电子卡面 -->
+                    <div class="rounded-[2rem] p-7 sm:p-8 text-white shadow-2xl relative overflow-hidden" style="background: linear-gradient(135deg, #0A113B 0%, #1B1454 52%, #5B21B6 82%, #F02E8A 100%);">
+                        <!-- 装饰性丝带光晕 -->
+                        <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-brand-pink/30 blur-2xl pointer-events-none"></div>
+                        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 18px 18px;"></div>
+
+                        <!-- 卡面顶部：Logo + 会员等级徽章 -->
+                        <div class="flex items-center justify-between mb-9 relative z-10">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center p-1.5 border border-white/20">
+                                    <svg viewBox="0 0 120 76" class="w-full h-full" fill="none">
+                                        <path d="M14 62 L106 14" stroke="#FF75B5" stroke-width="11.5" stroke-linecap="round"/>
+                                        <path d="M14 14 L14 62 M106 14 L106 62 M14 14 L106 62" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[9px] tracking-[0.25em] text-white/75 leading-none mb-0.5">不期而遇</span>
+                                    <span class="font-extrabold text-base tracking-tight leading-none">YuanClub</span>
+                                </div>
+                            </div>
+
+                            <span id="card-preview-tier" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 backdrop-blur border border-white/25 text-white">
+                                挚友月卡 Select
+                            </span>
+                        </div>
+
+                        <!-- 卡面中部：实时昵称、奥克兰区域、职业学历 -->
+                        <div class="mb-8 relative z-10">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[10px] uppercase tracking-widest text-white/60">MEMBER HOLDER</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-[10px] font-semibold">
+                                    <i data-lucide="shield-check" class="w-3 h-3"></i> 双重认证预审
+                                </span>
+                            </div>
+                            <h3 id="card-preview-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">待填写昵称</h3>
+                            <p id="card-preview-meta" class="text-xs text-white/80 mt-2">女生 · 中区 Central · 硕士 Master · 职业待填写</p>
+                        </div>
+
+                        <!-- 卡面底部：专属编号 YC-AKL-2026xxxx -->
+                        <div class="pt-5 border-t border-white/15 flex items-center justify-between text-xs relative z-10">
+                            <div>
+                                <span class="text-white/55 block text-[10px] tracking-wider">MEMBERSHIP NO.</span>
+                                <span id="card-preview-id" class="font-mono font-bold text-white tracking-wider">YC-AKL-20268849</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-white/55 block text-[10px] tracking-wider">CHAPTER</span>
+                                <span class="font-semibold text-white">AUCKLAND, NZ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 入驻安全承诺卡片 -->
+                    <div class="bg-white rounded-3xl p-6 border border-navy-900/5 shadow-card space-y-3">
+                        <div class="flex items-center gap-2.5 text-sm font-bold text-navy-900">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-brand-pink"></i>
+                            <span>提交后您将获得</span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-navy-600 leading-relaxed">
+                            <li>• 专属奥克兰情感主理人 1 对 1 微信对接与实名核验</li>
+                            <li>• 本周奥克兰线下聚会优先邀请函与嘉宾结构预览</li>
+                            <li>• 首次参加线下活动享新人欢迎礼与破冰引导</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 页脚 FOOTER ==================== -->
+    <footer class="bg-white border-t border-navy-900/5 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-navy-900/5">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-brand-bg border border-navy-900/5 flex items-center justify-center p-1.5">
+                        <svg viewBox="0 0 120 76" class="w-full h-full" fill="none">
+                            <path d="M14 62 L106 14" stroke="url(#ribbonPinkPurple)" stroke-width="11.5" stroke-linecap="round"/>
+                            <path d="M14 14 L14 62" stroke="#EC268F" stroke-width="11.5" stroke-linecap="round"/>
+                            <path d="M106 14 L106 62" stroke="#581C87" stroke-width="11.5" stroke-linecap="round"/>
+                            <path d="M14 14 L106 62" stroke="url(#ribbonPurplePink)" stroke-width="11.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-lg font-extrabold text-navy-900 leading-none">YuanClub 不期而遇</div>
+                        <div class="text-xs text-navy-400 mt-1">Auckland, New Zealand · 奥克兰高品质社交与情感俱乐部</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-sm text-navy-600">
+                    <a href="#events" onclick="navigateToSection('events')" class="hover:text-navy-900">线下活动</a>
+                    <a href="#emotion" onclick="navigateToSection('emotion')" class="hover:text-navy-900">情感专区</a>
+                    <a href="#membership" onclick="navigateToSection('membership')" class="hover:text-navy-900">会员权益</a>
+                    <a href="#about" onclick="navigateToSection('about')" class="hover:text-navy-900">关于我们</a>
+                    <button onclick="switchView('register')" class="font-semibold text-brand-pink hover:underline">立即注册</button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-navy-400">
+                <p>© 2026 YuanClub Auckland. All rights reserved.</p>
+                <p>联络邮箱：hello@yuanclub.co.nz · 微信公众号：YuanClub奥克兰不期而遇</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 通用模态弹窗 (活动详情 / 文章全文 / 3题人格测评 / 登录 / 注册成功) ==================== -->
+    <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 bg-navy-950/45 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div id="modal-content" onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-navy-900/5 animate-view max-h-[88vh] overflow-y-auto">
+            <!-- 动态填充内容 -->
+        </div>
+    </div>
+
+    <!-- 轻量 Toast 提示条 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-navy-900 text-white text-sm font-medium px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-brand-pink"></span>
+        <span id="toast-msg">操作成功</span>
+    </div>
+
+    <!-- ==================== 交互逻辑 SCRIPT ==================== -->
+    <script>
+        // 1. 6个奥克兰本地精选活动数据
+        const aucklandEvents = [
+            {
+                id: 1,
+                category: 'drinks',
+                tag: '微醺社交',
+                date: '本周六 · 19:30 - 22:00',
+                title: 'Viaduct Harbour 日落微醺夜',
+                location: 'Viaduct Harbour, Auckland CBD',
+                booked: 9,
+                total: 12,
+                ratio: '男 5/6 · 女 4/6',
+                price: 'NZ$48',
+                priceNote: '含首杯特调鸡尾酒与小食',
+                image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80',
+                desc: '在奥克兰海港游艇码头旁的私享露台，伴着港湾灯火与海风，通过主理人设计的趣味音乐破冰卡片自然开启对话。'
+            },
+            {
+                id: 2,
+                category: 'outdoor',
+                tag: '户外轻运动',
+                date: '本周日 · 09:30 - 12:30',
+                title: 'Takapuna Beach 海岸晨间轻跑与早午餐',
+                location: 'Takapuna Beach Reserve, North Shore',
+                booked: 12,
+                total: 14,
+                ratio: '男 6/7 · 女 6/7',
+                price: 'NZ$32',
+                priceNote: '含海景咖啡厅手冲饮品',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+                desc: '沿着北岸最美海岸线迎着 Rangitoto 火山岛晨光慢走慢跑，运动后在海边人气 Brunch 餐厅畅聊周末日常。'
+            },
+            {
+                id: 3,
+                category: 'art',
+                tag: '艺术与读书',
+                date: '下周三 · 19:00 - 21:00',
+                title: 'Ponsonby 独立书店 · 电影与亲密关系沙龙',
+                location: 'Ponsonby Central, Central Auckland',
+                booked: 8,
+                total: 10,
+                ratio: '男 4/5 · 女 4/5',
+                price: 'NZ$35',
+                priceNote: '含手工甜点与花果茶',
+                image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
+                desc: '精选经典爱情电影片段赏析，围绕“海外生活里的安全感与陪伴”展开深度对谈，适合偏爱精神共鸣的你。'
+            },
+            {
+                id: 4,
+                category: 'dinner',
+                tag: '主题晚宴',
+                date: '下周五 · 18:30 - 21:30',
+                title: 'Newmarket 屋顶私厨 · 8人烛光社交晚宴',
+                location: 'Broadway, Newmarket',
+                booked: 7,
+                total: 8,
+                ratio: '男 4/4 · 女 3/4',
+                price: 'NZ$78',
+                priceNote: '含三道式西式晚宴与餐酒',
+                image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80',
+                desc: '仅限 8 席的精品私享餐桌，主理人根据年龄与职业背景提前匹配同频嘉宾，在优雅餐桌礼仪中深度了解彼此。'
+            },
+            {
+                id: 5,
+                category: 'outdoor',
+                tag: '户外轻运动',
+                date: '下周六 · 10:00 - 16:30',
+                title: 'Waiheke Island 激流岛酒庄漫步与品鉴',
+                location: 'Matiatia Wharf, Waiheke Island',
+                booked: 13,
+                total: 16,
+                ratio: '男 7/8 · 女 6/8',
+                price: 'NZ$89',
+                priceNote: '含精品酒庄品鉴（船票自理）',
+                image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=80',
+                desc: '搭乘轮渡前往浪漫激流岛，穿梭于葡萄园与山海步道之间，在阳光草坪上品尝新西兰获奖黑皮诺。'
+            },
+            {
+                id: 6,
+                category: 'art',
+                tag: '艺术与读书',
+                date: '下周日 · 14:30 - 17:00',
+                title: 'Auckland Domain 冬日花园写生与手冲局',
+                location: 'Wintergardens, Auckland Domain',
+                booked: 9,
+                total: 12,
+                ratio: '男 4/6 · 女 5/6',
+                price: 'NZ$38',
+                priceNote: '含全套水彩画具与下午茶',
+                image: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80',
+                desc: '零绘画基础也能轻松上手，在百年玻璃温室花园旁用画笔记录光影，作品可装裱带回家作为纪念。'
+            }
+        ];
+
+        // 2. 3篇深度情感专栏全文数据
+        const articlesData = [
+            {
+                tag: '亲密关系观察',
+                title: '在奥克兰快节奏与慢生活之间，如何建立深度亲密关系？',
+                author: 'YuanClub 主理人手记 · 2026 秋季刊',
+                content: [
+                    '生活在奥克兰，很多人都有一种微妙的割裂感：白天在 CBD 或北岸的办公室里高效运转，下班驱车穿过海港大桥回到家，面对的是极为安静的南半球夜空。',
+                    '久而久之，我们习惯了自己修好家里的灯泡、自己规划长途自驾、自己消化所有的情绪波动。这种“高独立性”在职场上是优点，但在亲密关系里，却常常变成一堵隐形的墙。',
+                    '在 YuanClub 的线下聚会中，我们发现最容易产生化学反应的瞬间，往往不是彼此展示履历有多优秀，而是有人坦诚地说出一句：“其实我来新西兰第三年了，有时候周末一个人去 Mission Bay 看海也会觉得有点安静。”',
+                    '真正的深度连接，从来不是两个完美超人的强强联合，而是允许彼此展示真实生活节奏后的温柔接纳。'
+                ]
+            },
+            {
+                tag: '约会心理学',
+                title: '从“搭子”到伴侣：高质量约会的 5 个破冰信号',
+                author: '特邀心理咨询师 Claire · Auckland',
+                content: [
+                    '一起徒步、一起探店却始终停留在“饭搭子”阶段？很多奥克兰单身朋友都有类似的困惑：聊得来，但似乎总差一点暧昧与心动的火花。',
+                    '信号一：从“客观信息交换”转向“主观感受分享”。不要只问对方在哪个区住、做什么工作，试着聊聊“你最近一次感到特别开心是什么时候”。',
+                    '信号二：创造共同的小记忆。比如在 Ponsonby 一起挑选一本书送给对方，或者在 Takapuna 海边比赛打水漂。共同经历的小仪式感，是打破“搭子感”的最佳催化剂。',
+                    '信号三：适度的眼神停留与真诚赞美。当你欣赏对方的穿搭或某个观点时，大方说出口，远比事后在微信上客套更打动人。'
+                ]
+            },
+            {
+                tag: '成长与边界',
+                title: '海外华人的孤独感与自我边界：先成为完整的自己',
+                author: 'Auckland 城市心理档案',
+                content: [
+                    '远离原生家庭与儿时好友圈，孤独感几乎是每位海外华人的必修课。但我们需要区分“因为寂寞而想找个人陪”和“因为内心丰盈而渴望分享爱”。',
+                    '健康的自我边界意味着：我知道自己喜欢什么样的生活节奏，不会为了迎合某个人而彻底放弃自己的热爱；同时我也尊重对方的独处空间，不把伴侣当成情绪的唯一出口。',
+                    '当你把奥克兰的日子过得热气腾腾时，那个与你同频的人，自然会循着光走近你。'
+                ]
+            }
+        ];
+
+        // 3. 问答墙初始数据
+        const qaItems = [
+            {
+                id: 101,
+                tag: '北岸 vs 中区',
+                question: '在奥克兰上班，一个住北岸 Albany 一个住东区 Botany，大家觉得算“异地恋”吗？',
+                answer: '主理人回复：只要晚高峰避开 Harbour Bridge 堵车时段，其实也就 35 分钟车程！我们俱乐部有好几对情侣周末轮流去对方家附近探店，反而每次见面都很有约会仪式感呢 ✨',
+                likes: 42,
+                liked: false
+            },
+            {
+                id: 102,
+                tag: '初见破冰',
+                question: '性格比较慢热，第一次参加线下 12 人微醺局会不会插不上话？',
+                answer: '高赞会员 @Jason：完全不会！我上次去 Viaduct 局也很紧张，主理人会发破冰主题卡，大家按组轮换聊天，而且男生女生都很礼貌照顾，半小时就放开了。',
+                likes: 37,
+                liked: false
+            }
+        ];
+
+        // 渲染6张活动卡片（含男女名额进度条）
+        function renderEvents(filter = 'all') {
+            const grid = document.getElementById('events-grid');
+            const filtered = filter === 'all' ? aucklandEvents : aucklandEvents.filter(e => e.category === filter);
+            
+            grid.innerHTML = filtered.map(ev => {
+                const percent = Math.round((ev.booked / ev.total) * 100);
+                const remain = ev.total - ev.booked;
+                return `
+                <div class="bg-white rounded-3xl overflow-hidden border border-navy-900/5 shadow-card hover-lift flex flex-col justify-between group">
+                    <div>
+                        <!-- 摄影配图区 -->
+                        <div class="h-48 relative overflow-hidden bg-gradient-to-br from-pink-100 to-purple-100">
+                            <img src="${ev.image}" alt="${ev.title}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/92 backdrop-blur text-xs font-bold text-navy-900 shadow-sm">${ev.tag}</span>
+                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-pink text-white text-xs font-bold shadow-sm">仅剩 ${remain} 席</span>
+                            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs font-medium">
+                                <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${ev.location}</span>
+                            </div>
+                        </div>
+
+                        <!-- 文本详情区 -->
+                        <div class="p-6 pb-4">
+                            <div class="text-xs font-bold text-brand-purple mb-1.5 flex items-center gap-1.5">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                <span>${ev.date}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy-900 mb-2 leading-snug group-hover:text-brand-pink transition-colors">${ev.title}</h3>
+                            <p class="text-xs text-navy-600 leading-relaxed line-clamp-2">${ev.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- 名额进度条与预约操作 -->
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="bg-brand-bg rounded-2xl p-3.5 border border-navy-900/5">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-navy-800">报名进度：${ev.booked}/${ev.total} 人</span>
+                                <span class="text-navy-500">${ev.ratio}</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-navy-900/10 overflow-hidden">
+                                <div class="h-full brand-gradient rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <div>
+                                <span class="text-lg font-extrabold text-navy-900">${ev.price}</span>
+                                <span class="block text-[10px] text-navy-400">${ev.priceNote}</span>
+                            </div>
+                            <button onclick="openEventModal(${ev.id})" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:brand-gradient text-white font-semibold text-xs sm:text-sm transition-all shadow-sm">
+                                详情与预约
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // 筛选按钮切换
+        function filterEvents(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-navy-900', 'text-white', 'font-semibold');
+                b.classList.add('bg-white', 'text-navy-600', 'font-medium');
+            });
+            btn.classList.remove('bg-white', 'text-navy-600', 'font-medium');
+            btn.classList.add('bg-navy-900', 'text-white', 'font-semibold');
+            renderEvents(category);
+        }
+
+        // 渲染问答墙
+        function renderQAWall() {
+            const container = document.getElementById('qa-wall-list');
+            container.innerHTML = qaItems.map(item => `
+                <div class="p-5 rounded-2xl bg-brand-bg border border-navy-900/5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-brand-purple border border-navy-900/5"># ${item.tag}</span>
+                        <button onclick="toggleLikeQA(${item.id})" class="inline-flex items-center gap-1 text-xs font-semibold ${item.liked ? 'text-brand-pink' : 'text-navy-500 hover:text-brand-pink'} transition-colors">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 ${item.liked ? 'fill-brand-pink' : ''}"></i>
+                            <span>${item.likes} 共鸣</span>
+                        </button>
+                    </div>
+                    <h4 class="text-sm font-bold text-navy-900 leading-snug">Q：${item.question}</h4>
+                    <p class="text-xs text-navy-600 leading-relaxed bg-white p-3.5 rounded-xl border border-navy-900/5">${item.answer}</p>
+                </div>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleLikeQA(id) {
+            const target = qaItems.find(q => q.id === id);
+            if (!target) return;
+            target.liked = !target.liked;
+            target.likes += target.liked ? 1 : -1;
+            renderQAWall();
+        }
+
+        function handlePostQuestion(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-qa-input');
+            const text = input.value.trim();
+            if (!text) return;
+            qaItems.unshift({
+                id: Date.now(),
+                tag: '刚刚匿名投递',
+                question: text,
+                answer: '主理人已收到你的匿名心事，正在邀请奥克兰情感导师与同频会员为你暖心回复中...',
+                likes: 1,
+                liked: true
+            });
+            input.value = '';
+            renderQAWall();
+            showToast('💌 你的匿名心事已成功发布至问答墙！');
+        }
+
+        // 3题快速“奥克兰恋爱人格与社交频率测试”
+        let quizStep = 0;
+        let quizScores = [];
+        const quizQuestions = [
+            {
+                q: '1/3 · 周六下午奥克兰难得放晴，你最理想的充电方式是？',
+                options: [
+                    { text: '☕️ 去 Ponsonby 找一家安静的精品咖啡馆看书晒太阳', type: 'calm' },
+                    { text: '🥾 约三五好友去 Mt Eden 或北岸海岸线徒步吹风', type: 'active' },
+                    { text: '🍷 晚上去 Viaduct Harbour 小酌一杯，认识新朋友', type: 'social' }
+                ]
+            },
+            {
+                q: '2/3 · 在亲密关系中，你最看重对方的哪一项特质？',
+                options: [
+                    { text: '🧠 情绪稳定、善于深度沟通与精神共鸣', type: 'calm' },
+                    { text: '🌿 热爱生活、充满好奇心，愿意一起探索新西兰', type: 'active' },
+                    { text: '✨ 幽默风趣、社交松弛感强，相处起来毫无压力', type: 'social' }
+                ]
+            },
+            {
+                q: '3/3 · 首次线下见面，哪种场景会让你觉得最自在？',
+                options: [
+                    { text: '📖 6-8 人的主题读书或电影沙龙小局', type: 'calm' },
+                    { text: '🌊 白天海岸线散步 + 顺路喝杯手冲咖啡', type: 'active' },
+                    { text: '🥂 氛围感满分的港湾露台微醺局', type: 'social' }
+                ]
+            }
+        ];
+
+        function openPersonalityQuiz() {
+            quizStep = 0;
+            quizScores = [];
+            renderQuizModal();
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+        }
+
+        function renderQuizModal() {
+            const modalContent = document.getElementById('modal-content');
+            if (quizStep < quizQuestions.length) {
+                const current = quizQuestions[quizStep];
+                modalContent.innerHTML = `
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold brand-gradient text-white">奥克兰恋爱人格测试</span>
+                        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-navy-900/5 hover:bg-navy-900/10 flex items-center justify-center text-navy-600">✕</button>
+                    </div>
+                    <div class="w-full h-1.5 bg-navy-900/10 rounded-full mb-6 overflow-hidden">
+                        <div class="h-full brand-gradient transition-all duration-300" style="width: ${((quizStep + 1) / 3) * 100}%"></div>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 mb-5 leading-snug">${current.q}</h3>
+                    <div class="space-y-3">
+                        ${current.options.map(opt => `
+                            <button onclick="answerQuiz('${opt.type}')" class="w-full text-left p-4 rounded-2xl bg-brand-bg hover:bg-brand-pink/[0.06] border border-navy-900/10 hover:border-brand-pink/50 text-sm font-semibold text-navy-900 transition-all">
+                                ${opt.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                // 计算结果
+                const resultMap = {
+                    calm: {
+                        title: '「港湾星光型 · 深度共鸣伴侣」',
+                        desc: '你内心细腻丰富，比起喧闹的聚会，更偏爱一对一或 8 人以内的深度对谈。在奥克兰的慢生活里，一个懂得倾听、情绪稳定的伴侣最能让你心动。',
+                        spot: 'Ponsonby 独立书店沙龙 / Newmarket 8人烛光晚宴'
+                    },
+                    active: {
+                        title: '「山海漫步型 · 阳光同频拍档」',
+                        desc: '你热爱新西兰的自然与活力，相信最好的感情是在并肩走过山海的过程中自然生长的。一起流汗、一起看日落，是你最向往的浪漫。',
+                        spot: 'Takapuna 海岸晨跑局 / Waiheke 激流岛酒庄徒步'
+                    },
+                    social: {
+                        title: '「微醺魅力型 · 松弛社交艺术家」',
+                        desc: '你自带温暖亲和力，懂得在忙碌工作之余享受都市情调。有审美、幽默感在线的伙伴能瞬间点亮你的好感雷达。',
+                        spot: 'Viaduct Harbour 日落微醺夜'
+                    }
+                };
+                const topType = quizScores[0] || 'calm';
+                const res = resultMap[topType];
+                modalContent.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-pink/10 text-brand-pink">测评结果已生成</span>
+                        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-navy-900/5 hover:bg-navy-900/10 flex items-center justify-center text-navy-600">✕</button>
+                    </div>
+                    <div class="p-6 rounded-3xl mb-6 border border-brand-pink/20" style="background: linear-gradient(135deg, #FFF5FA 0%, #F4EFFF 100%);">
+                        <div class="text-xs font-semibold text-navy-500 mb-1">你的奥克兰恋爱人格画像</div>
+                        <h3 class="font-serif text-2xl font-bold brand-gradient-text mb-3">${res.title}</h3>
+                        <p class="text-xs sm:text-sm text-navy-700 leading-relaxed mb-4">${res.desc}</p>
+                        <div class="bg-white/90 rounded-2xl p-3.5 text-xs text-navy-800">
+                            <span class="font-bold text-brand-purple">✨ 推荐优先参加：</span>${res.spot}
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal(); switchView('register')" class="flex-1 py-3.5 rounded-2xl brand-gradient text-white font-bold text-sm shadow-glow">
+                            带着画像去注册匹配
+                        </button>
+                        <button onclick="openPersonalityQuiz()" class="px-4 py-3.5 rounded-2xl border border-navy-900/15 text-navy-700 font-semibold text-xs">
+                            重测
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function answerQuiz(type) {
+            quizScores.push(type);
+            quizStep++;
+            renderQuizModal();
+        }
+
+        // 打开文章全文阅读弹窗
+        function openArticleModal(index) {
+            const art = articlesData[index];
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-pink/10 text-brand-pink">${art.tag}</span>
+                    <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-navy-900/5 hover:bg-navy-900/10 flex items-center justify-center text-navy-600">✕</button>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 leading-snug mb-2">${art.title}</h3>
+                <p class="text-xs text-navy-400 mb-6 pb-4 border-b border-navy-900/5">${art.author}</p>
+                <div class="space-y-4 text-sm text-navy-700 leading-relaxed">
+                    ${art.content.map(p => `<p>${p}</p>`).join('')}
+                </div>
+                <div class="mt-8 pt-4 border-t border-navy-900/5 flex items-center justify-between">
+                    <span class="text-xs text-navy-500">想认识更多同频的奥克兰朋友？</span>
+                    <button onclick="closeModal(); switchView('register')" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-semibold shadow-glow">加入 YuanClub</button>
+                </div>
+            `;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+        }
+
+        // 打开活动详情与预约弹窗
+        function openEventModal(eventId) {
+            const ev = aucklandEvents.find(e => e.id === eventId);
+            if (!ev) return;
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-brand-purple">${ev.tag} · 活动详情与预约</span>
+                    <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-navy-900/5 hover:bg-navy-900/10 flex items-center justify-center text-navy-600">✕</button>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 mb-1">${ev.title}</h3>
+                <p class="text-xs text-navy-500 mb-4">${ev.date} · ${ev.location}</p>
+                <p class="text-xs sm:text-sm text-navy-700 leading-relaxed mb-5">${ev.desc}</p>
+                
+                <div class="p-4 rounded-2xl bg-brand-bg border border-navy-900/5 text-xs text-navy-700 space-y-1.5 mb-5">
+                    <div>• 活动费用：<strong class="text-navy-900">${ev.price}</strong>（${ev.priceNote}）</div>
+                    <div>• 当前名额：<strong class="text-brand-pink">${ev.booked}/${ev.total} 人（${ev.ratio}，仅剩 ${ev.total - ev.booked} 席）</strong></div>
+                    <div>• 准入机制：为保障男女比例与活动质量，首次报名需完成基础实名审核。</div>
+                </div>
+
+                <form onsubmit="confirmEventBooking(event, '${ev.title}')" class="space-y-3.5">
+                    <input type="text" required placeholder="您的称呼（例如：Chloe / 顾先生）" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:border-brand-pink">
+                    <input type="text" required placeholder="微信号或 NZ 手机号（用于发送集合定位与电子票）" class="w-full px-4 py-3 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:border-brand-pink">
+                    <div class="flex gap-3 pt-1">
+                        <button type="submit" class="flex-1 py-3.5 rounded-xl brand-gradient text-white font-semibold text-sm shadow-glow">确认预约本场席位</button>
+                        <button type="button" onclick="closeModal(); switchView('register')" class="px-4 py-3.5 rounded-xl border border-navy-900/15 text-navy-800 font-semibold text-xs">去注册会员</button>
+                    </div>
+                </form>
+            `;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+        }
+
+        function confirmEventBooking(e, title) {
+            e.preventDefault();
+            closeModal();
+            showToast(`🎉 已收到《${title}》预约，奥克兰主理人将尽快与您联系！`);
+        }
+
+        // 登录 / 会员中心弹窗
+        function openMemberLoginModal() {
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900/5 text-navy-800">YuanClub 会员中心</span>
+                    <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-navy-900/5 hover:bg-navy-900/10 flex items-center justify-center text-navy-600">✕</button>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900 mb-1.5">欢迎回到不期而遇</h3>
+                <p class="text-xs text-navy-500 mb-6">输入您的认证会员编号（如 YC-AKL-20268849）或绑定手机号查询电子卡与活动报名状态。</p>
+                <form onsubmit="handleMemberLogin(event)" class="space-y-4">
+                    <input type="text" required placeholder="会员编号 YC-AKL-2026xxxx 或手机号" class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-navy-900/10 text-sm focus:outline-none focus:border-brand-pink">
+                    <button type="submit" class="w-full py-3.5 rounded-xl brand-gradient text-white font-bold text-sm shadow-glow">进入我的会员空间</button>
+                </form>
+                <div class="mt-5 pt-4 border-t border-navy-900/5 text-center text-xs text-navy-500">
+                    尚未获得会员编号？
+                    <button onclick="closeModal(); switchView('register')" class="font-bold text-brand-pink hover:underline ml-1">立即在线申请注册 →</button>
+                </div>
+            `;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+        }
+
+        function handleMemberLogin(e) {
+            e.preventDefault();
+            closeModal();
+            showToast('🔐 验证码已发送至您的绑定手机/微信，请查收！');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+        }
+
+        // 视图切换（首页 <-> 会员注册页）
+        function switchView(viewName) {
+            const homeView = document.getElementById('home-view');
+            const registerView = document.getElementById('register-view');
+            const backHomeBtn = document.getElementById('back-home-btn');
+            const navRegBtn = document.getElementById('nav-register-btn');
+            const navLoginBtn = document.getElementById('nav-login-btn');
+
+            if (viewName === 'register') {
+                homeView.classList.add('hidden');
+                registerView.classList.remove('hidden');
+                backHomeBtn.classList.remove('hidden');
+                navRegBtn.classList.add('hidden');
+                if (navLoginBtn) navLoginBtn.classList.add('sm:hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                registerView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+                backHomeBtn.classList.add('hidden');
+                navRegBtn.classList.remove('hidden');
+                if (navLoginBtn) navLoginBtn.classList.remove('sm:hidden');
+            }
+        }
+
+        function navigateToSection(sectionId) {
+            switchView('home');
+            setTimeout(() => {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+        }
+
+        function selectTierAndRegister(tierLabel) {
+            switchView('register');
+            const tierSelect = document.getElementById('reg-tier');
+            for (let i = 0; i < tierSelect.options.length; i++) {
+                if (tierSelect.options[i].value.includes(tierLabel.split(' ')[0])) {
+                    tierSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            updateLiveCard();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // 注册页面：兴趣标签多选切换
+        function toggleTag(btn) {
+            btn.classList.toggle('active');
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('bg-brand-bg', 'text-navy-600', 'border-navy-900/10', 'font-medium');
+                btn.classList.add('bg-brand-pink/10', 'text-brand-pink', 'border-brand-pink/30', 'font-semibold');
+            } else {
+                btn.classList.add('bg-brand-bg', 'text-navy-600', 'border-navy-900/10', 'font-medium');
+                btn.classList.remove('bg-brand-pink/10', 'text-brand-pink', 'border-brand-pink/30', 'font-semibold');
+            }
+        }
+
+        // 注册页面：实时动态更新【YuanClub 专属电子会员卡】
+        function updateLiveCard() {
+            const name = document.getElementById('reg-name').value.trim() || '待填写昵称';
+            const gender = document.getElementById('reg-gender').value.split(' · ')[0];
+            const area = document.getElementById('reg-area').value;
+            const edu = document.getElementById('reg-edu').value;
+            const job = document.getElementById('reg-job').value.trim() || '职业待填写';
+            const tierRaw = document.getElementById('reg-tier').value;
+            const tierShort = tierRaw.split(' (')[0];
+
+            document.getElementById('card-preview-name').textContent = name;
+            document.getElementById('card-preview-meta').textContent = `${gender} · ${area} · ${edu} · ${job}`;
+            document.getElementById('card-preview-tier').textContent = tierShort;
+        }
+
+        // 提交注册表单：展示审核成功与专属顾问二维码指引弹窗
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const contact = document.getElementById('reg-contact').value.trim();
+            const tier = document.getElementById('reg-tier').value;
+            const memberId = document.getElementById('card-preview-id').textContent;
+
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="text-center py-2">
+                    <div class="w-16 h-16 rounded-full brand-gradient text-white flex items-center justify-center text-2xl mx-auto mb-4 shadow-glow">✓</div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-1.5">入驻申请已提交，${name}！</h3>
+                    <p class="text-xs text-navy-500 mb-5">您的专属预审编号：<span class="font-mono font-bold text-brand-purple">${memberId}</span></p>
+                    
+                    <div class="bg-brand-bg rounded-2xl p-5 border border-navy-900/5 mb-6 flex flex-col sm:flex-row items-center gap-4 text-left">
+                        <!-- 精致矢量模拟微信二维码指引卡 -->
+                        <div class="w-24 h-24 rounded-2xl bg-white p-2.5 border border-navy-900/10 shrink-0 flex flex-col items-center justify-center shadow-sm">
+                            <svg viewBox="0 0 64 64" class="w-16 h-16 text-navy-900" fill="currentColor">
+                                <rect x="6" y="6" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                                <rect x="11" y="11" width="8" height="8" rx="1"/>
+                                <rect x="40" y="6" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                                <rect x="45" y="11" width="8" height="8" rx="1"/>
+                                <rect x="6" y="40" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                                <rect x="11" y="45" width="8" height="8" rx="1"/>
+                                <rect x="30" y="10" width="5" height="5"/><rect x="30" y="20" width="5" height="5"/>
+                                <rect x="10" y="30" width="5" height="5"/><rect x="20" y="30" width="5" height="5"/>
+                                <rect x="30" y="30" width="8" height="8" fill="#F02E8A"/>
+                                <rect x="42" y="32" width="5" height="5"/><rect x="52" y="32" width="5" height="5"/>
+                                <rect x="32" y="44" width="5" height="5"/><rect x="44" y="44" width="12" height="5"/>
+                                <rect x="32" y="53" width="10" height="5"/><rect x="48" y="53" width="8" height="5"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5 text-xs text-navy-600 leading-relaxed">
+                            <div class="font-bold text-navy-900 text-sm">专属奥克兰情感顾问对接指引</div>
+                            <p>主理人将在 24 小时内通过您预留的 <strong class="text-navy-900">${contact}</strong> 添加好友，完成轻量核验并激活 <strong class="text-brand-pink">${tier}</strong>。</p>
+                            <p class="text-[11px] text-navy-400">微信号搜索：<span class="font-mono font-semibold text-navy-700">YuanClub_AKL</span> 亦可快速通道激活</p>
+                        </div>
+                    </div>
+
+                    <button onclick="closeModal(); switchView('home')" class="w-full py-3.5 rounded-2xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition-colors">
+                        返回首页探索本周奥克兰活动
+                    </button>
+                </div>
+            `;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+        }
+
+        // Toast 提示
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // 页面初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            renderEvents('all');
+            renderQAWall();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
