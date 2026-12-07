@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YuanClub 不期而遇 · 奥克兰高质量相亲与社交平台</title>
-  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter + Noto Sans SC for crisp multilingual typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
   <script>
     tailwind.config = {
       theme: {
@@ -41,9 +40,7 @@
       }
     };
   </script>
-
   <style>
-    /* Base smooth styling & custom scrollbar */
     html {
       scroll-behavior: smooth;
     }
@@ -102,7 +99,6 @@
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-purple-100/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 lg:h-18 gap-3">
-
         <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none rounded-xl p-1 shrink-0" aria-label="返回 YuanClub 首页">
           <svg class="w-11 h-8 sm:w-12 sm:h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YuanClub Logo">
             <defs>
@@ -133,31 +129,15 @@
             <div class="text-[11px] tracking-[0.22em] text-brand-slate font-medium" style="padding-left: 2px;">不期而遇</div>
           </div>
         </button>
-
-        <!-- Desktop Navigation Links (8 views including Home + 7 requested pages) -->
-        <nav class="hidden xl:flex items-center gap-1" aria-label="主导航">
+        <nav class="hidden xl:flex items-center gap-1 ml-auto mr-3" aria-label="主导航">
           <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-brand-navy hover:text-brand-magenta hover:bg-brand-softPink/70 transition-colors">关于我们</button>
           <button type="button" data-nav="events" onclick="navigateTo('events')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-brand-navy hover:text-brand-magenta hover:bg-brand-softPink/70 transition-colors">线下活动</button>
-          <button type="button" data-nav="match" onclick="navigateTo('match')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-brand-navy hover:text-brand-magenta hover:bg-brand-softPink/70 transition-colors">线上匹配</button>
-          <button type="button" data-nav="support" onclick="navigateTo('support')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-brand-navy hover:text-brand-magenta hover:bg-brand-softPink/70 transition-colors">情感支持</button>
-          <button type="button" data-nav="mall" onclick="navigateTo('mall')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-brand-navy hover:text-brand-magenta hover:bg-brand-softPink/70 transition-colors">YuanClub商城</button>
           <button type="button" data-nav="partners" onclick="navigateTo('partners')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-brand-navy hover:text-brand-magenta hover:bg-brand-softPink/70 transition-colors">品牌合作</button>
         </nav>
-
-        <!-- Right Utility Actions: Cart Trigger + Register CTA + Mobile Menu Button -->
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="openCartModal()" class="relative inline-flex items-center justify-center p-2.5 rounded-xl border border-purple-100 bg-white text-brand-navy hover:border-brand-magenta hover:text-brand-magenta transition-colors" aria-label="查看购物袋">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-            </svg>
-            <span id="cartBadgeCount" class="hidden -top-1.5 -right-1.5 absolute min-w-[20px] h-5 px-1 rounded-full bg-brand-magenta text-white text-[11px] font-bold flex items-center justify-center">0</span>
-          </button>
-
           <button type="button" onclick="navigateTo('register')" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-white brand-gradient-btn shadow-glow">
             <span>加入会员</span>
           </button>
-
-          <!-- Mobile / Tablet Menu Button -->
           <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-purple-100 bg-brand-softPink/50 text-brand-navy hover:text-brand-magenta" aria-expanded="false" aria-label="打开菜单">
             <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -169,17 +149,12 @@
         </div>
       </div>
 
-      <!-- Mobile & Tablet Collapsible Navigation Drawer -->
       <div id="mobileNavDrawer" class="xl:hidden hidden pb-4 pt-2 border-t border-purple-100">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button type="button" data-nav="home" onclick="navigateTo('home'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">首页</button>
           <button type="button" data-nav="about" onclick="navigateTo('about'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">关于我们</button>
-          <button type="button" data-nav="register" onclick="navigateTo('register'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">会员注册</button>
           <button type="button" data-nav="events" onclick="navigateTo('events'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">线下活动</button>
-          <button type="button" data-nav="match" onclick="navigateTo('match'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">线上匹配</button>
-          <button type="button" data-nav="support" onclick="navigateTo('support'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">情感支持</button>
-          <button type="button" data-nav="mall" onclick="navigateTo('mall'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">YuanClub商城</button>
           <button type="button" data-nav="partners" onclick="navigateTo('partners'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">品牌合作</button>
+          <button type="button" data-nav="register" onclick="navigateTo('register'); closeMobileMenu();" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left text-brand-navy hover:bg-brand-softPink">会员注册</button>
         </div>
       </div>
     </div>
@@ -193,7 +168,7 @@
             <div class="lg:col-span-6 space-y-6">
               <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-pink-200 text-xs sm:text-sm font-medium text-brand-navy shadow-sm">
                 <span class="w-2 h-2 rounded-full bg-brand-magenta animate-pulse"></span>
-                <span>奥克兰本地实名社交 · Viaduct / Newmarket / North Shore</span>
+                <span>奥克兰本地实名社交</span>
               </div>
 
               <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-brand-navy leading-[1.18]">
@@ -300,7 +275,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-softPink text-brand-magenta mb-2">
-              🔥 精选日程 · AUCKLAND THIS MONTH
+              🔥 精选日程
             </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">本月热门活动</h2>
             <p class="text-sm sm:text-base text-brand-slate mt-1">甄选奥克兰高质场地与小班制主题局，点击任意活动查看完整流程、着装建议与席位预约。</p>
@@ -392,29 +367,29 @@
 
         <!-- Ecosystem Quick Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button type="button" onclick="navigateTo('match')" class="text-left rounded-2xl bg-brand-softPink/70 hover:bg-brand-softPink border border-pink-200/80 p-5 transition-colors">
+          <div class="text-left rounded-2xl bg-brand-softPink/70 hover:bg-brand-softPink border border-pink-200/80 p-5 transition-colors">
             <div class="text-xs font-bold text-brand-magenta mb-1">线上匹配</div>
             <div class="text-base font-bold text-brand-navy">发现同频奥克兰 TA</div>
             <p class="text-xs text-brand-slate mt-1">按区域、生活方式与契合度筛选，一键发送心动邀约。</p>
-          </button>
+          </div>
 
-          <button type="button" onclick="navigateTo('support')" class="text-left rounded-2xl bg-brand-softViolet/80 hover:bg-brand-softViolet border border-purple-200/80 p-5 transition-colors">
+          <div class="text-left rounded-2xl bg-brand-softViolet/80 hover:bg-brand-softViolet border border-purple-200/80 p-5 transition-colors">
             <div class="text-xs font-bold text-brand-violet mb-1">情感支持</div>
             <div class="text-base font-bold text-brand-navy">1对1 情感与关系咨询</div>
             <p class="text-xs text-brand-slate mt-1">探讨跨文化恋爱、约会沟通与自我成长。</p>
-          </button>
+          </div>
 
-          <button type="button" onclick="navigateTo('mall')" class="text-left rounded-2xl bg-brand-softPink/70 hover:bg-brand-softPink border border-pink-200/80 p-5 transition-colors">
+          <div class="text-left rounded-2xl bg-brand-softPink/70 hover:bg-brand-softPink border border-pink-200/80 p-5 transition-colors">
             <div class="text-xs font-bold text-brand-magenta mb-1">YuanClub 商城</div>
             <div class="text-base font-bold text-brand-navy">约会礼盒与氛围好物</div>
             <p class="text-xs text-brand-slate mt-1">精选香氛、花礼与奥克兰体验礼券（NZD）。</p>
-          </button>
+          </div>
 
-          <button type="button" onclick="navigateTo('partners')" class="text-left rounded-2xl bg-brand-softViolet/80 hover:bg-brand-softViolet border border-purple-200/80 p-5 transition-colors">
+          <div class="text-left rounded-2xl bg-brand-softViolet/80 hover:bg-brand-softViolet border border-purple-200/80 p-5 transition-colors">
             <div class="text-xs font-bold text-brand-violet mb-1">品牌合作</div>
             <div class="text-base font-bold text-brand-navy">奥克兰商家共创计划</div>
             <p class="text-xs text-brand-slate mt-1">欢迎咖啡馆、酒庄、花艺与生活方式品牌入驻。</p>
-          </button>
+          </div>
         </div>
       </div>
     </section>
@@ -490,13 +465,12 @@
     <!-- ===================================================================== -->
     <section id="view-register" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="mb-8">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-softPink text-brand-magenta mb-2">会员注册 · AUCKLAND MEMBERSHIP</span>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-softPink text-brand-magenta mb-2">会员注册 · MEMBERSHIP REGISTRATION</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">加入 YuanClub 不期而遇</h1>
         <p class="text-sm sm:text-base text-brand-slate mt-1">填写您的基本交友档案与奥克兰常驻区域，右侧将实时生成您的专属会员名片预览。</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Registration Form -->
         <form id="memberRegisterForm" onsubmit="handleRegistrationSubmit(event)" class="lg:col-span-7 rounded-3xl bg-white p-6 sm:p-8 shadow-card border border-purple-100 space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -519,14 +493,12 @@
               </select>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-brand-navy mb-1.5">奥克兰常驻区域 *</label>
+              <label class="block text-sm font-semibold text-brand-navy mb-1.5">常驻区域 *</label>
               <select id="regArea" onchange="updateRegisterPreview()" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm bg-white">
-                <option value="Auckland CBD / Viaduct">Auckland CBD / Viaduct</option>
-                <option value="Newmarket / Epsom">Newmarket / Epsom</option>
-                <option value="Parnell / Remuera">Parnell / Remuera</option>
-                <option value="North Shore (Takapuna / Albany)">North Shore (Takapuna / Albany)</option>
-                <option value="Mt Eden / Ponsonby">Mt Eden / Ponsonby</option>
-                <option value="East / South Auckland">East / South Auckland</option>
+                <option value="Auckland">Auckland</option>
+                <option value="Hamilton">Hamilton</option>
+                <option value="Wellington">Wellington</option>
+                <option value="Christchurch">Christchurch</option>
               </select>
             </div>
           </div>
@@ -537,46 +509,18 @@
               <input type="text" id="regJob" required placeholder="例如：产品经理 / 护士 / 工程师" oninput="updateRegisterPreview()" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-brand-navy mb-1.5">交友与感情期待 *</label>
+              <label class="block text-sm font-semibold text-brand-navy mb-1.5">收入区间 *</label>
               <select id="regGoal" onchange="updateRegisterPreview()" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm bg-white">
-                <option value="认真交往，奔着稳定伴侣">认真交往，奔着稳定伴侣</option>
-                <option value="先从朋友与周末活动开始">先从朋友与周末活动开始</option>
-                <option value="寻找同频生活搭子与伴侣">寻找同频生活搭子与伴侣</option>
+                <option value="10K以下/年">10K以下/年</option>
+                <option value="10K-20K/年<">10K - 20K/年</option>
+                <option value="20K以上/年">20K以上/年</option>
               </select>
             </div>
           </div>
 
           <div>
             <label class="block text-sm font-semibold text-brand-navy mb-2">兴趣与生活方式标签（可多选）</label>
-            <div id="regInterestChips" class="flex flex-wrap gap-2">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-brand-navy mb-2">选择会员方案 (NZD)</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <label class="cursor-pointer rounded-2xl border border-purple-200 p-3.5 hover:border-brand-magenta transition-colors has-[:checked]:border-brand-magenta has-[:checked]:bg-brand-softPink/60">
-                <input type="radio" name="regTier" value="体验挚友 · $0 NZD" checked onchange="updateRegisterPreview()" class="sr-only" />
-                <div class="text-xs font-bold text-brand-slate">基础入驻</div>
-                <div class="text-base font-extrabold text-brand-navy mt-0.5">$0 <span class="text-xs font-normal">NZD</span></div>
-                <div class="text-xs text-brand-slate mt-1">档案建档 + 活动优先通知</div>
-              </label>
-
-              <label class="cursor-pointer rounded-2xl border border-purple-200 p-3.5 hover:border-brand-magenta transition-colors has-[:checked]:border-brand-magenta has-[:checked]:bg-brand-softPink/60">
-                <input type="radio" name="regTier" value="不期而遇季卡 · $129 NZD" onchange="updateRegisterPreview()" class="sr-only" />
-                <div class="text-xs font-bold text-brand-magenta">人气推荐</div>
-                <div class="text-base font-extrabold text-brand-navy mt-0.5">$129 <span class="text-xs font-normal">NZD/季</span></div>
-                <div class="text-xs text-brand-slate mt-1">无限匹配 + 2次活动券</div>
-              </label>
-
-              <label class="cursor-pointer rounded-2xl border border-purple-200 p-3.5 hover:border-brand-magenta transition-colors has-[:checked]:border-brand-magenta has-[:checked]:bg-brand-softPink/60">
-                <input type="radio" name="regTier" value="红娘定制年卡 · $389 NZD" onchange="updateRegisterPreview()" class="sr-only" />
-                <div class="text-xs font-bold text-brand-violet">深度定制</div>
-                <div class="text-base font-extrabold text-brand-navy mt-0.5">$389 <span class="text-xs font-normal">NZD/年</span></div>
-                <div class="text-xs text-brand-slate mt-1">1对1顾问筛选 + 情感支持</div>
-              </label>
-            </div>
+            <div id="regInterestChips" class="flex flex-wrap gap-2"></div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -585,8 +529,29 @@
               <input type="email" id="regEmail" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-brand-navy mb-1.5">微信号 / 手机号 (NZ)</label>
-              <input type="text" id="regContact" placeholder="WeChat ID 或 021-xxx-xxxx" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm" />
+              <label class="block text-sm font-semibold text-brand-navy mb-1.5">手机号 (NZ) *</label>
+              <input type="text" id="regContact" required placeholder="WeChat ID 或 021-xxx-xxxx" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="regWechat" class="block text-sm font-semibold text-brand-navy mb-1.5">微信号</label>
+              <input
+                type="text"
+                id="regWechat"
+                placeholder="请输入微信号"
+                class="w-full h-11 px-4 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm bg-white"
+              />
+            </div>
+            <div>
+              <label for="regPhoto" class="block text-sm font-semibold text-brand-navy mb-1.5">个人照片</label>
+              <input
+                type="file"
+                id="regPhoto"
+                accept="image/*"
+                class="w-full h-11 px-3 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm bg-white text-brand-slate file:mr-3 file:h-7 file:px-3 file:my-2 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-100 file:text-brand-navy hover:file:bg-purple-200 cursor-pointer"
+              />
             </div>
           </div>
 
@@ -600,17 +565,20 @@
             <span>我承诺填写信息真实有效，遵守 YuanClub 奥克兰社区尊重、真诚与隐私保护准则。</span>
           </label>
 
-          <button type="submit" class="w-full py-3.5 rounded-2xl text-base font-semibold text-white brand-gradient-btn shadow-glow">
+          <label class="flex items-start gap-2.5 text-xs sm:text-sm text-brand-slate cursor-pointer">
+            <input type="checkbox" id="regAgree1" required class="mt-1 rounded border-purple-300 text-brand-magenta focus:ring-brand-magenta" />
+            <span>我承诺填写信息真实有效，遵守 YuanClub 奥克兰社区尊重、真诚与隐私保护准则。</span>
+          </label>
+
+          <button type="submit" id="submit" class="w-full py-3.5 rounded-2xl text-base font-semibold text-white brand-gradient-btn shadow-glow">
             提交会员注册申请
           </button>
         </form>
-
         <!-- Right Live Preview Card & Submitted Summary -->
         <div class="lg:col-span-5 space-y-6">
           <div class="rounded-3xl hero-magenta-banner border border-pink-200 p-6 shadow-soft">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs font-bold uppercase tracking-wider text-brand-magenta">实时会员名片预览</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-brand-navy">Auckland</span>
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-card border border-pink-100 space-y-4">
@@ -625,8 +593,8 @@
               </div>
 
               <div class="text-xs text-brand-slate bg-brand-bg rounded-xl p-3">
-                <span class="font-semibold text-brand-navy">感情期待：</span>
-                <span id="previewGoal">认真交往，奔着稳定伴侣</span>
+                <span class="font-semibold text-brand-navy">收入区间：</span>
+                <span id="previewGoal">10K以下/年</span>
               </div>
 
               <div>
@@ -679,183 +647,6 @@
 
       <!-- All Filtered Events Grid -->
       <div id="allEventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 5. 线上匹配 (ONLINE MATCHMAKING)                                      -->
-    <!-- ===================================================================== -->
-    <section id="view-match" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-softViolet text-brand-violet mb-2">线上匹配 · SMART MATCHING</span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">奥克兰同频缘分推荐</h1>
-          <p class="text-sm sm:text-base text-brand-slate mt-1">根据区域、年龄与生活方式筛选推荐嘉宾，支持隐私模糊保护与心动邀约。</p>
-        </div>
-
-        <div class="rounded-2xl bg-white border border-purple-100 px-4 py-3 shadow-card flex items-center gap-4">
-          <div>
-            <div class="text-xs text-brand-slate">今日心动邀约额度</div>
-            <div id="matchQuotaText" class="text-base font-extrabold text-brand-magenta">剩余 5 / 5 次</div>
-          </div>
-          <button type="button" onclick="resetMatchQuota()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-softPink text-brand-navy hover:text-brand-magenta">重置演示额度</button>
-        </div>
-      </div>
-
-      <!-- Filter Bar -->
-      <div class="rounded-2xl bg-white p-4 sm:p-5 border border-purple-100 shadow-card mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-        <div>
-          <label class="block text-xs font-semibold text-brand-slate mb-1">奥克兰区域筛选</label>
-          <select id="matchAreaFilter" onchange="renderMatches()" class="w-full px-3.5 py-2 rounded-xl border border-purple-200 text-sm bg-white focus:outline-none focus:border-brand-magenta">
-            <option value="全部区域">全部奥克兰区域</option>
-            <option value="Auckland CBD / Viaduct">Auckland CBD / Viaduct</option>
-            <option value="Newmarket / Epsom">Newmarket / Epsom</option>
-            <option value="North Shore">North Shore</option>
-            <option value="Parnell / Mt Eden">Parnell / Mt Eden</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-brand-slate mb-1">最低契合度</label>
-          <select id="matchScoreFilter" onchange="renderMatches()" class="w-full px-3.5 py-2 rounded-xl border border-purple-200 text-sm bg-white focus:outline-none focus:border-brand-magenta">
-            <option value="0">不限契合度</option>
-            <option value="85">85% 及以上高契合</option>
-            <option value="90">90% 及以上极佳契合</option>
-          </select>
-        </div>
-
-        <div class="flex items-center justify-between sm:justify-end gap-3 pt-4 sm:pt-5">
-          <label class="inline-flex items-center gap-2 text-sm font-medium text-brand-navy cursor-pointer">
-            <input type="checkbox" id="matchPrivacyBlur" onchange="renderMatches()" class="rounded border-purple-300 text-brand-magenta focus:ring-brand-magenta" />
-            <span>开启头像隐私柔焦</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Match Cards Grid -->
-      <div id="matchCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 6. 情感支持 (EMOTIONAL SUPPORT)                                       -->
-    <!-- ===================================================================== -->
-    <section id="view-support" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="rounded-3xl hero-magenta-banner border border-pink-200/70 p-7 sm:p-10 mb-10">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white text-brand-violet border border-purple-200 mb-2">情感支持 · RELATIONSHIP COACHING</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">温柔而专业的亲密关系支持</h1>
-        <p class="text-sm sm:text-base text-brand-slate mt-2 max-w-3xl leading-relaxed">
-          无论您是在奥克兰适应跨文化约会节奏、面对初识沟通的紧张，还是希望梳理过往感情模式、提升自我价值感，我们的情感顾问团队都将为您提供保密、共情且具实操性的支持。
-        </p>
-      </div>
-
-      <!-- Common Topics -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-        <div class="rounded-2xl bg-white p-5 border border-purple-100 shadow-card">
-          <div class="text-sm font-bold text-brand-magenta mb-1.5">跨文化与海外生活</div>
-          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed">理解新西兰本地社交礼仪、工作与生活平衡及家庭观念差异。</p>
-        </div>
-        <div class="rounded-2xl bg-white p-5 border border-purple-100 shadow-card">
-          <div class="text-sm font-bold text-brand-violet mb-1.5">约会破冰与真诚表达</div>
-          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed">告别迎合与防备，用自然、松弛的方式展现真实的自己。</p>
-        </div>
-        <div class="rounded-2xl bg-white p-5 border border-purple-100 shadow-card">
-          <div class="text-sm font-bold text-brand-magenta mb-1.5">依恋类型与情绪梳理</div>
-          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed">觉察焦虑或回避倾向，建立更安全、稳定的亲密联结。</p>
-        </div>
-        <div class="rounded-2xl bg-white p-5 border border-purple-100 shadow-card">
-          <div class="text-sm font-bold text-brand-violet mb-1.5">关系推进与边界感</div>
-          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed">从暧昧到确立关系、共同规划未来时的坦诚沟通指南。</p>
-        </div>
-      </div>
-
-      <!-- Counselors & Booking Form -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-6 space-y-5">
-          <h2 class="text-2xl font-bold text-brand-navy">可选情感顾问</h2>
-
-          <div class="rounded-2xl bg-white p-5 border border-purple-100 shadow-card flex flex-col sm:flex-row gap-4">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80" alt="Hannah 顾问" onerror="handleImgFallback(this, 'Dr. H', '#FCE7F3', '#EC268F')" class="w-20 h-20 rounded-2xl object-cover shrink-0" />
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-bold text-brand-navy">Dr. Hannah Wu · 亲密关系咨询师</h3>
-                <span class="text-xs font-bold text-brand-magenta">$95 NZD / 50分钟</span>
-              </div>
-              <p class="text-xs text-brand-slate leading-relaxed">擅长依恋关系修复、亲密沟通与海外单身群体情绪支持，支持线上 Zoom 或奥克兰 Newmarket 工作室面询。</p>
-              <button type="button" onclick="selectCounselor('Dr. Hannah Wu ($95 NZD / 50分钟)')" class="text-xs font-semibold text-brand-magenta hover:underline">选择该顾问预约 →</button>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-white p-5 border border-purple-100 shadow-card flex flex-col sm:flex-row gap-4">
-            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=240&q=80" alt="Daniel 顾问" onerror="handleImgFallback(this, 'D. Lin', '#F3E8FF', '#5B1A8C')" class="w-20 h-20 rounded-2xl object-cover shrink-0" />
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-bold text-brand-navy">Daniel Lin · 约会与社交教练</h3>
-                <span class="text-xs font-bold text-brand-violet">$80 NZD / 50分钟</span>
-              </div>
-              <p class="text-xs text-brand-slate leading-relaxed">专注初次约会节奏把控、个人形象与兴趣表达建议，帮助内向或忙碌的职场人士更自信地开启对话。</p>
-              <button type="button" onclick="selectCounselor('Daniel Lin ($80 NZD / 50分钟)')" class="text-xs font-semibold text-brand-violet hover:underline">选择该顾问预约 →</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Consultation Booking Form -->
-        <form id="supportBookingForm" onsubmit="handleSupportSubmit(event)" class="lg:col-span-6 rounded-3xl bg-white p-6 sm:p-8 border border-purple-100 shadow-card space-y-4">
-          <h2 class="text-xl font-bold text-brand-navy">预约 1 对 1 情感支持</h2>
-          <div>
-            <label class="block text-sm font-semibold text-brand-navy mb-1">选择顾问</label>
-            <select id="supportCounselor" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm bg-white focus:outline-none focus:border-brand-magenta">
-              <option value="Dr. Hannah Wu ($95 NZD / 50分钟)">Dr. Hannah Wu ($95 NZD / 50分钟)</option>
-              <option value="Daniel Lin ($80 NZD / 50分钟)">Daniel Lin ($80 NZD / 50分钟)</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-semibold text-brand-navy mb-1">您的称呼 *</label>
-              <input type="text" id="supportName" required placeholder="例如：Mia" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:border-brand-magenta" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold text-brand-navy mb-1">沟通方式</label>
-              <select id="supportMode" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm bg-white focus:outline-none focus:border-brand-magenta">
-                <option value="线上视频 (Zoom / Google Meet)">线上视频 (Zoom / Google Meet)</option>
-                <option value="奥克兰 Newmarket 工作室面询">奥克兰 Newmarket 工作室面询</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-semibold text-brand-navy mb-1">希望探讨的话题与困扰 *</label>
-            <textarea id="supportNotes" rows="4" required placeholder="请简单描述您目前想聊的内容（全程严格保密）..." class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:border-brand-magenta"></textarea>
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-2xl text-sm sm:text-base font-semibold text-white brand-gradient-btn shadow-glow">
-            提交咨询预约申请
-          </button>
-
-          <div id="supportConfirmation" class="hidden rounded-2xl bg-brand-softPink border border-pink-200 p-4 text-xs sm:text-sm text-brand-navy"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 7. YUANCLUB 商城 (YUANCLUB MALL)                                      -->
-    <!-- ===================================================================== -->
-    <section id="view-mall" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-softPink text-brand-magenta mb-2">YUANCLUB 商城 · DATE & LIFESTYLE</span>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">YuanClub 精选约会与生活好物</h1>
-          <p class="text-sm sm:text-base text-brand-slate mt-1">为初识见面、纪念日与日常自我疗愈准备的奥克兰本地精选礼盒与体验券（NZD）。</p>
-        </div>
-
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <button type="button" data-mall-cat="全部" onclick="setMallCategory('全部')" class="mall-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-magenta text-white whitespace-nowrap">全部好物</button>
-          <button type="button" data-mall-cat="约会礼盒" onclick="setMallCategory('约会礼盒')" class="mall-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brand-navy border border-purple-200 hover:border-brand-magenta whitespace-nowrap">约会礼盒</button>
-          <button type="button" data-mall-cat="香氛疗愈" onclick="setMallCategory('香氛疗愈')" class="mall-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brand-navy border border-purple-200 hover:border-brand-magenta whitespace-nowrap">香氛疗愈</button>
-          <button type="button" data-mall-cat="体验礼券" onclick="setMallCategory('体验礼券')" class="mall-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brand-navy border border-purple-200 hover:border-brand-magenta whitespace-nowrap">体验礼券</button>
-        </div>
-      </div>
-
-      <div id="mallProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -944,7 +735,7 @@
           <p class="text-xs sm:text-sm text-brand-slate max-w-md leading-relaxed">
             扎根新西兰奥克兰的精品相亲与社交交友平台，连接真诚灵魂，陪伴每一次心动相遇。
           </p>
-          <p class="text-xs text-brand-slate">服务区域：Auckland CBD · Viaduct · Newmarket · Parnell · North Shore</p>
+          <p class="text-xs text-brand-slate">服务区域：Auckland · Hamilton · Wellington · Christchurch</p>
         </div>
 
         <div>
@@ -958,9 +749,8 @@
         </div>
 
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-3">会员与合作</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-3">商务合作</div>
           <ul class="space-y-2 text-xs sm:text-sm text-brand-slate">
-            <li><button type="button" onclick="navigateTo('register')" class="hover:text-brand-magenta">会员注册</button></li>
             <li><button type="button" onclick="navigateTo('mall')" class="hover:text-brand-magenta">YuanClub 商城</button></li>
             <li><button type="button" onclick="navigateTo('partners')" class="hover:text-brand-magenta">品牌合作</button></li>
             <li><span class="text-xs text-brand-slate">hello@yuanclub.co.nz</span></li>
@@ -1036,37 +826,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- SHOPPING CART MODAL (YuanClub 商城购物袋)                             -->
-  <!-- ===================================================================== -->
-  <div id="cartModal" class="fixed inset-0 z-[85] hidden bg-brand-navy/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="YuanClub 商城购物袋">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-purple-100 space-y-5">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-extrabold text-brand-navy">YuanClub 购物袋</h3>
-        <button type="button" onclick="closeCartModal()" class="p-1.5 rounded-lg text-brand-slate hover:text-brand-magenta font-bold">✕</button>
-      </div>
-
-      <div id="cartItemsContainer" class="max-h-64 overflow-y-auto space-y-3"></div>
-
-      <div class="border-t border-slate-100 pt-4 space-y-3">
-        <div class="flex items-center justify-between text-sm font-bold text-brand-navy">
-          <span>合计 (NZD)</span>
-          <span id="cartTotalDisplay" class="text-lg text-brand-magenta">$0.00 NZD</span>
-        </div>
-        <button type="button" onclick="handleCartCheckout()" class="w-full py-3 rounded-2xl text-sm font-semibold text-white brand-gradient-btn">
-          提交订单（演示结算）
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- APPLICATION JAVASCRIPT                                                -->
-  <!-- ===================================================================== -->
   <script>
-    // -----------------------------------------------------------------------
-    // 1. Safe Image Fallback Generator (SVG data/blob-free canvas fallback)
-    // -----------------------------------------------------------------------
     function handleImgFallback(imgEl, labelText = 'YuanClub', bgHex = '#FCE7F3', fgHex = '#8C1FA2') {
       try {
         if (!imgEl || imgEl.dataset.fallbackApplied) return;
@@ -1082,9 +842,6 @@
       }
     }
 
-    // -----------------------------------------------------------------------
-    // 2. Toast Notification Helper (Zero alert() usage)
-    // -----------------------------------------------------------------------
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       if (!container) return;
@@ -1108,9 +865,6 @@
       }, 3200);
     }
 
-    // -----------------------------------------------------------------------
-    // 3. Auckland Offline Events Data (Featured in Hot Events + Events View)
-    // -----------------------------------------------------------------------
     const EVENTS_DATA = [
       {
         id: 'evt-viaduct-sunset',
@@ -1232,141 +986,6 @@
       }
     ];
 
-    // -----------------------------------------------------------------------
-    // 4. Online Matchmaking Data (Auckland)
-    // -----------------------------------------------------------------------
-    const MATCHES_DATA = [
-      {
-        id: 'm1',
-        name: '林夏 Linxia',
-        age: 27,
-        area: 'Auckland CBD / Viaduct',
-        job: '产品设计师',
-        score: 94,
-        tags: ['手冲咖啡', '独立电影', '海港散步', '养猫'],
-        bio: '喜欢在周末去图书馆或海边看书，希望认识真诚、情绪稳定、愿意好好沟通的伴侣。',
-        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        id: 'm2',
-        name: 'Lucas 周',
-        age: 30,
-        area: 'Newmarket / Epsom',
-        job: '软件工程师',
-        score: 91,
-        tags: ['羽毛球', '精酿啤酒', '露营徒步', '烹饪'],
-        bio: '在奥克兰工作五年，会做几道拿手家常菜，也喜欢探索本地小众餐厅与自然步道。',
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        id: 'm3',
-        name: '苏晴 Suqing',
-        age: 26,
-        area: 'Parnell / Mt Eden',
-        job: '策展与艺术传播',
-        score: 89,
-        tags: ['看展', '香薰蜡烛', '早午餐', '法语入门'],
-        bio: '相信一段好的关系是彼此滋养，期待遇到有责任感、懂得倾听且热爱生活的你。',
-        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        id: 'm4',
-        name: 'Marcus 陈',
-        age: 32,
-        area: 'North Shore',
-        job: '建筑项目经理',
-        score: 88,
-        tags: ['冲浪/桨板', '爵士乐', '摄影', '周末自驾'],
-        bio: '常驻北岸，喜欢海风和干净的日程安排。欣赏坦诚、独立、对生活保有好奇心的人。',
-        avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        id: 'm5',
-        name: 'Claire 许',
-        age: 29,
-        area: 'North Shore',
-        job: '注册营养师',
-        score: 86,
-        tags: ['普拉提', '健康料理', '园艺', '播客'],
-        bio: '关注身心健康与慢生活，喜欢一起逛周末市集、聊聊天南地北的有趣见闻。',
-        avatar: 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80'
-      },
-      {
-        id: 'm6',
-        name: 'Owen 顾',
-        age: 28,
-        area: 'Auckland CBD / Viaduct',
-        job: '供应链分析师',
-        score: 85,
-        tags: ['网球', '咖啡探店', '科幻小说', '桌游'],
-        bio: '性格温和慢热但熟了很有梗，希望能从朋友做起，慢慢了解彼此的生活习惯。',
-        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80'
-      }
-    ];
-
-    // -----------------------------------------------------------------------
-    // 5. YuanClub Mall Products Data (NZD)
-    // -----------------------------------------------------------------------
-    const MALL_PRODUCTS = [
-      {
-        id: 'p-date-box',
-        category: '约会礼盒',
-        name: '「初见心动」奥克兰约会伴手礼盒',
-        priceNZD: 68,
-        desc: '含手写破冰提问卡、新西兰麦卢卡蜂蜜润唇膏与定制丝带包装，适合首次线下见面赠送。',
-        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80',
-        fallbackLabel: 'First Date Gift Box'
-      },
-      {
-        id: 'p-aroma-set',
-        category: '香氛疗愈',
-        name: '「不期而遇」白茶与雪松大豆香薰蜡烛',
-        priceNZD: 46,
-        desc: '100% 天然大豆蜡手工灌注，前调柑橘微风、中调白茶清香、尾调温暖雪松，营造放松家居氛围。',
-        image: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80',
-        fallbackLabel: 'White Tea Candle'
-      },
-      {
-        id: 'p-floral-voucher',
-        category: '体验礼券',
-        name: 'Parnell 花艺工作室双人花束体验券',
-        priceNZD: 115,
-        desc: '可兑换奥克兰合作花艺师精选花束或双人花艺体验课，为约会增添仪式感。',
-        image: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80',
-        fallbackLabel: 'Floral Experience Voucher'
-      },
-      {
-        id: 'p-coffee-gift',
-        category: '约会礼盒',
-        name: '奥克兰双人精品咖啡探店礼卡',
-        priceNZD: 42,
-        desc: '适用于多家奥克兰合作咖啡馆的双人饮品兑换卡，轻松开启一场无压力的午后约会。',
-        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
-        fallbackLabel: 'Coffee Date Card'
-      },
-      {
-        id: 'p-bath-ritual',
-        category: '香氛疗愈',
-        name: '南半球海盐放松浴盐与沐浴油套装',
-        priceNZD: 54,
-        desc: '在繁忙工作或社交后给自己一段安静的独处时光，舒缓疲惫、安稳入眠。',
-        image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80',
-        fallbackLabel: 'Relaxing Bath Set'
-      },
-      {
-        id: 'p-coaching-pass',
-        category: '体验礼券',
-        name: '1对1 情感沟通咨询体验券（50分钟）',
-        priceNZD: 85,
-        desc: '可用于预约 YuanClub 情感支持顾问，也可作为暖心礼物赠予身处感情困惑的朋友。',
-        image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80',
-        fallbackLabel: 'Coaching Session Pass'
-      }
-    ];
-
-    // -----------------------------------------------------------------------
-    // 6. FAQ Data for About Us View
-    // -----------------------------------------------------------------------
     const FAQ_DATA = [
       {
         q: 'YuanClub 在奥克兰主要面向哪些人群？',
@@ -1386,30 +1005,18 @@
       }
     ];
 
-    // -----------------------------------------------------------------------
-    // 7. Application State
-    // -----------------------------------------------------------------------
     const appState = {
       currentView: 'home',
       eventFilter: '全部',
-      mallCategory: '全部',
-      matchQuota: 5,
-      likedMatches: new Set(),
-      skippedMatches: new Set(),
-      cart: [],
       selectedInterests: new Set(['手冲咖啡', '海港散步', '看展/电影']),
       reservedEventIds: new Set()
     };
 
-    // -----------------------------------------------------------------------
-    // 8. SPA View Navigation
-    // -----------------------------------------------------------------------
     function navigateTo(viewId) {
-      const validViews = ['home', 'about', 'register', 'events', 'match', 'support', 'mall', 'partners'];
+      const validViews = ['home', 'about', 'register', 'events', 'partners'];
       const targetView = validViews.includes(viewId) ? viewId : 'home';
       appState.currentView = targetView;
 
-      // Toggle section visibility
       validViews.forEach(id => {
         const el = document.getElementById(`view-${id}`);
         if (el) {
@@ -1417,17 +1024,14 @@
         }
       });
 
-      // Highlight active navigation button
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isActive = btn.dataset.nav === targetView;
         btn.classList.toggle('nav-link-active', isActive);
       });
 
-      // Update URL hash gently without causing errors in sandboxed iframes
       try {
         window.location.hash = `#${targetView}`;
       } catch (e) {
-        // Ignore hash restriction if any
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1463,9 +1067,6 @@
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // -----------------------------------------------------------------------
-    // 9. Event Card & Detail Modal Rendering (Used on Home & Events Page)
-    // -----------------------------------------------------------------------
     function buildEventCardHTML(ev) {
       const isReserved = appState.reservedEventIds.has(ev.id);
       return `
@@ -1620,9 +1221,6 @@
       showToast(`已成功预约「${ev.title}」`, 'success');
     }
 
-    // -----------------------------------------------------------------------
-    // 10. Member Registration Logic & Live Preview
-    // -----------------------------------------------------------------------
     const INTEREST_OPTIONS = [
       '手冲咖啡', '海港散步', '看展/电影', '户外徒步', '品酒/美食',
       '健身/瑜伽', '摄影/胶片', '旅行/自驾', '养宠/猫狗', '阅读/播客'
@@ -1665,9 +1263,9 @@
       const age = (document.getElementById('regAge')?.value || '').trim() || '--';
       const area = document.getElementById('regArea')?.value || 'Auckland CBD / Viaduct';
       const job = (document.getElementById('regJob')?.value || '').trim() || '职业待填写';
-      const goal = document.getElementById('regGoal')?.value || '认真交往，奔着稳定伴侣';
+      const goal = document.getElementById('regGoal')?.value || '10K以下/年';
       const bio = (document.getElementById('regBio')?.value || '').trim() || '在奥克兰等待一场不期而遇的真诚连接。';
-      const tier = document.querySelector('input[name="regTier"]:checked')?.value || '体验挚友 · $0 NZD';
+      const tier = document.querySelector('input[name="regTier"]:checked')?.value || '免费注册 · $0 NZD';
 
       document.getElementById('previewAvatar').textContent = name.charAt(0).toUpperCase();
       document.getElementById('previewNameAge').textContent = `${name} · ${age}岁`;
@@ -1687,316 +1285,62 @@
       }
     }
 
-    function handleRegistrationSubmit(event) {
+    async function handleRegistrationSubmit(event) {
       event.preventDefault();
+      
+      const sbClient = window.supabase.createClient('https://lausgumyilmsebgppmjd.supabase.co', 'sb_publishable__al8kaKwtAdofi0cL-IH5Q_ukzMvb1L');
+      const file = document.getElementById('regPhoto').files?.[0];
+      let fileUrl='';
+      if (file) {
+        const filePath = crypto.randomUUID();
+        const { data, error } = await sbClient.storage.from('photos').upload(filePath, file, {
+            cacheControl: '3600',
+            upsert: false,
+          })
+
+        if (error) {
+          showToast('申请提交失败，请检查填写信息后重试！', 'warning');
+          return
+        }
+        const { data: urlData } = await sbClient.storage.from('photos').getPublicUrl(data.path);
+
+        fileUrl=urlData.publicUrl;
+      }
+
+      const { data, error } = await sbClient.from('users').insert([{
+          'name':(document.getElementById('regName')?.value || '').trim(),
+          'age':(document.getElementById('regAge')?.value || '').trim(),
+          'gender':(document.getElementById('regGender')?.value || '').trim(),
+          'area':(document.getElementById('regArea')?.value || '').trim(),
+          'career':(document.getElementById('regJob')?.value || '').trim(),
+          'salary':(document.getElementById('regGoal')?.value || '').trim(),
+          'interests':Array.from(document.querySelectorAll('#previewTags span')).flatMap(el => el.textContent.trim().split('/')).map(tag => tag.trim()),
+          'email':(document.getElementById('regEmail')?.value || '').trim(),
+          'phone':(document.getElementById('regContact')?.value || '').trim(),
+          'wechat':(document.getElementById('regWechat')?.value || '').trim(),
+          'photo':fileUrl,
+          'introduce':(document.getElementById('regBio')?.value || '').trim()
+        }]);
+
+      if (error) {
+        showToast('申请提交失败，请检查填写信息后重试！', 'warning');
+        return;
+      }
+      showToast('会员注册申请已提交，欢迎来到 YuanClub！', 'success');
+
       const name = document.getElementById('regName').value.trim();
       const age = document.getElementById('regAge').value.trim();
       const area = document.getElementById('regArea').value;
       const email = document.getElementById('regEmail').value.trim();
       const tier = document.querySelector('input[name="regTier"]:checked')?.value || '体验挚友 · $0 NZD';
-
       const successBox = document.getElementById('registerSuccessBox');
       const successText = document.getElementById('registerSuccessText');
       successBox.classList.remove('hidden');
       successText.textContent = `欢迎加入 YuanClub（不期而遇），${name}（${age}岁 · ${area}）！您选择的方案为「${tier}」，审核与欢迎指引已发送至 ${email}。`;
 
-      showToast('会员注册申请已提交，欢迎来到 YuanClub！', 'success');
+      document.getElementById('memberRegisterForm').reset();
     }
 
-    // -----------------------------------------------------------------------
-    // 11. Online Matchmaking Logic
-    // -----------------------------------------------------------------------
-    function renderMatches() {
-      const grid = document.getElementById('matchCardsGrid');
-      if (!grid) return;
-
-      const areaVal = document.getElementById('matchAreaFilter')?.value || '全部区域';
-      const minScore = Number(document.getElementById('matchScoreFilter')?.value || 0);
-      const blurAvatar = Boolean(document.getElementById('matchPrivacyBlur')?.checked);
-
-      document.getElementById('matchQuotaText').textContent = `剩余 ${appState.matchQuota} / 5 次`;
-
-      const filtered = MATCHES_DATA.filter(m => {
-        const matchArea = areaVal === '全部区域' || m.area === areaVal;
-        const matchScore = m.score >= minScore;
-        const notSkipped = !appState.skippedMatches.has(m.id);
-        return matchArea && matchScore && notSkipped;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full rounded-3xl bg-white p-10 text-center border border-purple-100 space-y-3">
-            <div class="text-lg font-bold text-brand-navy">当前筛选条件下暂无更多嘉宾</div>
-            <p class="text-sm text-brand-slate">您可以调整奥克兰区域或契合度条件，或重置已跳过的卡片。</p>
-            <button type="button" onclick="resetSkippedMatches()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-softPink text-brand-magenta">恢复全部嘉宾卡片</button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered
-        .map(m => {
-          const isLiked = appState.likedMatches.has(m.id);
-          return `
-            <div class="rounded-3xl bg-white border border-purple-100 shadow-card overflow-hidden flex flex-col justify-between">
-              <div>
-                <div class="relative h-56 bg-brand-softPink overflow-hidden">
-                  <img
-                    src="${m.avatar}"
-                    alt="${m.name}"
-                    onerror="handleImgFallback(this, '${m.name}', '#FCE7F3', '#5B1A8C')"
-                    class="w-full h-full object-cover ${blurAvatar ? 'blur-md scale-110' : ''} transition-all duration-300"
-                  />
-                  <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold bg-white/95 text-brand-magenta shadow-xs">
-                    契合度 ${m.score}%
-                  </div>
-                  <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-brand-navy/80 text-white">
-                    📍 ${m.area}
-                  </div>
-                </div>
-
-                <div class="p-5 space-y-3">
-                  <div class="flex items-baseline justify-between">
-                    <h3 class="text-lg font-extrabold text-brand-navy">${m.name} · ${m.age}岁</h3>
-                    <span class="text-xs font-semibold text-brand-violet">${m.job}</span>
-                  </div>
-
-                  <div class="flex flex-wrap gap-1.5">
-                    ${m.tags.map(t => `<span class="px-2.5 py-0.5 rounded-full text-xs bg-brand-softViolet text-brand-navy font-medium">${t}</span>`).join('')}
-                  </div>
-
-                  <p class="text-xs sm:text-sm text-brand-slate leading-relaxed">${m.bio}</p>
-                </div>
-              </div>
-
-              <div class="px-5 pb-5 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onclick="skipMatchCard('${m.id}')"
-                  class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-brand-slate hover:bg-slate-50 transition-colors"
-                >
-                  暂不考虑
-                </button>
-                <button
-                  type="button"
-                  onclick="sendMatchInvite('${m.id}', '${m.name}')"
-                  class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold ${
-                    isLiked ? 'bg-emerald-600 text-white' : 'brand-gradient-btn text-white'
-                  }"
-                >
-                  ${isLiked ? '♥ 已发送邀约' : '发送心动邀约'}
-                </button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    function sendMatchInvite(id, name) {
-      if (appState.likedMatches.has(id)) {
-        showToast(`您已经向 ${name} 发送过心动邀约啦`);
-        return;
-      }
-      if (appState.matchQuota <= 0) {
-        showToast('今日心动邀约额度已用完，可点击“重置演示额度”体验', 'warning');
-        return;
-      }
-      appState.matchQuota -= 1;
-      appState.likedMatches.add(id);
-      renderMatches();
-      showToast(`已向 ${name} 发送心动邀约！`, 'success');
-    }
-
-    function skipMatchCard(id) {
-      appState.skippedMatches.add(id);
-      renderMatches();
-    }
-
-    function resetSkippedMatches() {
-      appState.skippedMatches.clear();
-      renderMatches();
-    }
-
-    function resetMatchQuota() {
-      appState.matchQuota = 5;
-      appState.likedMatches.clear();
-      renderMatches();
-      showToast('今日匹配邀约额度已重置为 5 次');
-    }
-
-    // -----------------------------------------------------------------------
-    // 12. Emotional Support Logic
-    // -----------------------------------------------------------------------
-    function selectCounselor(counselorLabel) {
-      const selectEl = document.getElementById('supportCounselor');
-      if (selectEl) selectEl.value = counselorLabel;
-      document.getElementById('supportBookingForm')?.scrollIntoView({ behavior: 'smooth' });
-      showToast(`已选择：${counselorLabel}`);
-    }
-
-    function handleSupportSubmit(event) {
-      event.preventDefault();
-      const counselor = document.getElementById('supportCounselor').value;
-      const name = document.getElementById('supportName').value.trim();
-      const mode = document.getElementById('supportMode').value;
-
-      const box = document.getElementById('supportConfirmation');
-      box.classList.remove('hidden');
-      box.textContent = `✓ 已收到 ${name} 的情感支持预约申请（顾问：${counselor} · 方式：${mode}）。顾问助理将通过私密渠道与您确认具体时段。`;
-      showToast('情感支持预约已提交', 'success');
-    }
-
-    // -----------------------------------------------------------------------
-    // 13. YuanClub Mall & Cart Logic
-    // -----------------------------------------------------------------------
-    function setMallCategory(category) {
-      appState.mallCategory = category;
-      document.querySelectorAll('.mall-cat-btn').forEach(btn => {
-        const active = btn.dataset.mallCat === category;
-        btn.classList.toggle('bg-brand-magenta', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('bg-white', !active);
-        btn.classList.toggle('text-brand-navy', !active);
-        btn.classList.toggle('border', !active);
-        btn.classList.toggle('border-purple-200', !active);
-      });
-      renderMallProducts();
-    }
-
-    function renderMallProducts() {
-      const grid = document.getElementById('mallProductsGrid');
-      if (!grid) return;
-
-      const list =
-        appState.mallCategory === '全部'
-          ? MALL_PRODUCTS
-          : MALL_PRODUCTS.filter(p => p.category === appState.mallCategory);
-
-      grid.innerHTML = list
-        .map(item => `
-          <article class="rounded-3xl bg-white border border-purple-100 shadow-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="h-48 bg-brand-softPink overflow-hidden relative">
-                <img
-                  src="${item.image}"
-                  alt="${item.name}"
-                  onerror="handleImgFallback(this, '${item.fallbackLabel}', '#FCE7F3', '#EC268F')"
-                  class="w-full h-full object-cover"
-                />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-brand-navy">${item.category}</span>
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="text-base font-extrabold text-brand-navy leading-snug">${item.name}</h3>
-                  <span class="text-base font-extrabold text-brand-magenta shrink-0">$${item.priceNZD}</span>
-                </div>
-                <p class="text-xs sm:text-sm text-brand-slate leading-relaxed">${item.desc}</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2">
-              <button
-                type="button"
-                onclick="addToCart('${item.id}')"
-                class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white brand-gradient-btn"
-              >
-                加入购物袋 ($${item.priceNZD} NZD)
-              </button>
-            </div>
-          </article>
-        `)
-        .join('');
-    }
-
-    function addToCart(productId) {
-      const prod = MALL_PRODUCTS.find(p => p.id === productId);
-      if (!prod) return;
-
-      const existing = appState.cart.find(c => c.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        appState.cart.push({ ...prod, qty: 1 });
-      }
-      updateCartBadge();
-      showToast(`已将「${prod.name}」加入购物袋`, 'success');
-    }
-
-    function updateCartItemQty(productId, delta) {
-      const idx = appState.cart.findIndex(c => c.id === productId);
-      if (idx === -1) return;
-      appState.cart[idx].qty += delta;
-      if (appState.cart[idx].qty <= 0) {
-        appState.cart.splice(idx, 1);
-      }
-      updateCartBadge();
-      renderCartModal();
-    }
-
-    function updateCartBadge() {
-      const badge = document.getElementById('cartBadgeCount');
-      if (!badge) return;
-      const totalQty = appState.cart.reduce((sum, item) => sum + item.qty, 0);
-      badge.textContent = String(totalQty);
-      badge.classList.toggle('hidden', totalQty === 0);
-    }
-
-    function openCartModal() {
-      renderCartModal();
-      document.getElementById('cartModal')?.classList.remove('hidden');
-    }
-
-    function closeCartModal() {
-      document.getElementById('cartModal')?.classList.add('hidden');
-    }
-
-    function renderCartModal() {
-      const container = document.getElementById('cartItemsContainer');
-      const totalEl = document.getElementById('cartTotalDisplay');
-      if (!container || !totalEl) return;
-
-      if (appState.cart.length === 0) {
-        container.innerHTML = '<p class="text-sm text-brand-slate py-6 text-center">购物袋还是空的，去商城挑选中意的礼物吧！</p>';
-        totalEl.textContent = '$0.00 NZD';
-        return;
-      }
-
-      container.innerHTML = appState.cart
-        .map(item => `
-          <div class="flex items-center justify-between gap-3 rounded-2xl bg-brand-bg p-3 border border-purple-100">
-            <div>
-              <div class="text-sm font-bold text-brand-navy">${item.name}</div>
-              <div class="text-xs text-brand-slate">$${item.priceNZD} NZD × ${item.qty}</div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="updateCartItemQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-purple-200 font-bold text-brand-navy">-</button>
-              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-              <button type="button" onclick="updateCartItemQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-purple-200 font-bold text-brand-navy">+</button>
-            </div>
-          </div>
-        `)
-        .join('');
-
-      const total = appState.cart.reduce((sum, item) => sum + item.priceNZD * item.qty, 0);
-      totalEl.textContent = `$${total.toFixed(2)} NZD`;
-    }
-
-    function handleCartCheckout() {
-      if (appState.cart.length === 0) {
-        showToast('购物袋为空，请先添加商品', 'warning');
-        return;
-      }
-      const total = appState.cart.reduce((sum, item) => sum + item.priceNZD * item.qty, 0);
-      appState.cart = [];
-      updateCartBadge();
-      renderCartModal();
-      closeCartModal();
-      showToast(`订单已生成（合计 $${total.toFixed(2)} NZD），奥克兰客服将与您确认配送！`, 'success');
-    }
-
-    // -----------------------------------------------------------------------
-    // 14. Brand Partnerships & FAQ Rendering
-    // -----------------------------------------------------------------------
     function handlePartnerSubmit(event) {
       event.preventDefault();
       const brand = document.getElementById('partnerBrand').value.trim();
@@ -2038,21 +1382,14 @@
       if (icon) icon.textContent = opening ? '−' : '+';
     }
 
-    // -----------------------------------------------------------------------
-    // 15. Initialization
-    // -----------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
       renderHomeHotEvents();
       renderAllEvents();
       initRegistrationInterests();
-      renderMatches();
-      renderMallProducts();
       renderFAQ();
-      updateCartBadge();
 
-      // Support initial hash route if present
       const rawHash = (window.location.hash || '').replace('#', '');
-      const validRoutes = ['home', 'about', 'register', 'events', 'match', 'support', 'mall', 'partners'];
+      const validRoutes = ['home', 'about', 'register', 'events', 'partners'];
       navigateTo(validRoutes.includes(rawHash) ? rawHash : 'home');
     });
   </script>
