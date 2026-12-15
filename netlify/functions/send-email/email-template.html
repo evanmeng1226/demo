@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欢迎加入 YuanClub 不期而遇 · 会员注册成功</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FAF9FC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: #131B4E; -webkit-font-smoothing: antialiased;">
+  <!-- 预览摘要文字（仅在收件箱列表预览中显示） -->
+  <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
+    感谢注册 YuanClub 不期而遇！您的会员申请已收到，内附会费银行转账指引及后续审核说明。
+  </div>
+
+  <!-- 外层背景容器 -->
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FAF9FC; padding: 32px 16px;">
+    <tr>
+      <td align="center">
+        <!-- 邮件主体卡片 (600px) -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; background-color: #FFFFFF; border-radius: 24px; overflow: hidden; border: 1px solid #F3E8FF; box-shadow: 0 10px 30px -10px rgba(91, 26, 140, 0.10);">
+          
+          <!-- 顶部渐变装饰条 -->
+          <tr>
+            <td height="6" style="background: linear-gradient(110deg, #EC268F 0%, #8C1FA2 60%, #5B1A8C 100%); background-color: #EC268F; font-size: 0; line-height: 0;">&nbsp;</td>
+          </tr>
+
+          <!-- 品牌 Header 与 Logo -->
+          <tr>
+            <td align="center" style="padding: 36px 32px 24px 32px; background-color: #FDF0F7; border-bottom: 1px solid #FCE3F0;">
+              <!-- 提示：部分邮箱（如 Gmail）会过滤内联 SVG，建议正式上线时将 Logo 传至 Supabase Storage/CDN 并替换为 <img> 标签 -->
+              <img src="https://lausgumyilmsebgppmjd.supabase.co/storage/v1/object/public/assets/logo.jpg" alt="YuanClub 不期而遇" width="140" style="display: block; margin: 0 auto 10px auto; border: 0; max-width: 140px; height: auto;" />
+              <div style="font-size: 13px; letter-spacing: 0.25em; color: #4A5178; font-weight: 600; margin-bottom: 4px;">不 期 而 遇</div>
+              <div style="font-size: 22px; font-weight: 800; color: #131B4E; letter-spacing: -0.02em;">YuanClub</div>
+              <div style="display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 999px; background-color: #FFFFFF; border: 1px solid #FBCFE8; font-size: 12px; font-weight: 600; color: #EC268F;">
+                奥克兰本地实名高质量社交平台
+              </div>
+            </td>
+          </tr>
+
+          <!-- 欢迎正文 -->
+          <tr>
+            <td style="padding: 32px 32px 20px 32px;">
+              <h1 style="margin: 0 0 16px 0; font-size: 22px; font-weight: 800; color: #131B4E; line-height: 1.35;">
+                Hi {{toName}}，欢迎加入 YuanClub！
+              </h1>
+              <p style="margin: 0 0 14px 0; font-size: 15px; line-height: 1.75; color: #4A5178;">
+                恭喜您已成功提交 <strong style="color: #131B4E;">YuanClub（不期而遇）</strong> 会员注册申请！在千帆过尽的奥克兰，很高兴与你开启一段真实、体面且温暖的相遇之旅。
+              </p>
+              <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #4A5178;">
+                我们的审核团队正在核对您的基本档案信息。请按下方指引完成<strong style="color: #EC268F;">银行转账（NZ Bank Transfer）</strong>以激活您的正式会员权益与线下活动预约权限：
+              </p>
+            </td>
+          </tr>
+
+          <!-- 付款方式卡片（银行转账） -->
+          <tr>
+            <td style="padding: 8px 32px 24px 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #FAF9FC; border: 1px solid #E9D5FF; border-radius: 16px; overflow: hidden;">
+                <tr>
+                  <td style="padding: 16px 20px; background-color: #F7EEFC; border-bottom: 1px solid #E9D5FF;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="font-size: 15px; font-weight: 700; color: #5B1A8C;">
+                          💳 付款方式：新西兰本地银行转账 (Bank Transfer)
+                        </td>
+                        <td align="right" style="font-size: 12px; font-weight: 700; color: #EC268F;">
+                          NZD 纽币
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 18px 20px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size: 14px; line-height: 1.6;">
+                      <tr>
+                        <td width="36%" style="padding: 6px 0; color: #4A5178;">收款银行 (Bank)</td>
+                        <td width="64%" style="padding: 6px 0; font-weight: 700; color: #131B4E;">ANZ Bank New Zealand</td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 6px 0; color: #4A5178; border-top: 1px dashed #E2E8F0;">账户名称 (Account Name)</td>
+                        <td style="padding: 6px 0; font-weight: 700; color: #131B4E; border-top: 1px dashed #E2E8F0;">YUANCLUB LIMITED</td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 6px 0; color: #4A5178; border-top: 1px dashed #E2E8F0;">银行账号 (Account Number)</td>
+                        <td style="padding: 6px 0; font-weight: 800; font-size: 15px; color: #EC268F; letter-spacing: 0.04em; border-top: 1px dashed #E2E8F0;">06-0101-0123456-00</td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 6px 0; color: #4A5178; border-top: 1px dashed #E2E8F0;">应付金额 (Amount)</td>
+                        <td style="padding: 6px 0; font-weight: 700; color: #131B4E; border-top: 1px dashed #E2E8F0;">${{amountNZD}} NZD</td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 6px 0; color: #4A5178; border-top: 1px dashed #E2E8F0;">付款备注 (Reference)</td>
+                        <td style="padding: 6px 0; font-weight: 700; color: #5B1A8C; border-top: 1px dashed #E2E8F0;">{{toName}} + 注册手机号</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- 转账温馨提示 -->
+              <div style="margin-top: 14px; padding: 12px 16px; border-radius: 12px; background-color: #FDF0F7; border-left: 4px solid #EC268F; font-size: 13px; line-height: 1.65; color: #4A5178;">
+                <strong style="color: #131B4E;">📌 转账小贴士：</strong>转账时请务必在 <strong style="color: #131B4E;">Reference</strong> 栏填写您的<strong style="color: #EC268F;">注册昵称与新西兰手机号</strong>，以便财务快速核销。到账后（通常 1 个工作日内），我们将第一时间为您开通会员权限并发送确认通知。
+              </div>
+            </td>
+          </tr>
+
+          <!-- 接下来会发生什么 -->
+          <tr>
+            <td style="padding: 0 32px 28px 32px;">
+              <div style="font-size: 15px; font-weight: 700; color: #131B4E; margin-bottom: 12px;">✨ 接下来的三步流程</div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size: 13px; line-height: 1.65; color: #4A5178;">
+                <tr>
+                  <td width="28" valign="top" style="padding-bottom: 8px; font-weight: 800; color: #EC268F;">01.</td>
+                  <td style="padding-bottom: 8px;"><strong style="color: #131B4E;">完成银行转账：</strong>按上述账户信息完成转账，并保留截图凭证。</td>
+                </tr>
+                <tr>
+                  <td width="28" valign="top" style="padding-bottom: 8px; font-weight: 800; color: #8C1FA2;">02.</td>
+                  <td style="padding-bottom: 8px;"><strong style="color: #131B4E;">实名与资料核验：</strong>主理人团队完成审核与入账确认，保障社区真实氛围。</td>
+                </tr>
+                <tr>
+                  <td width="28" valign="top" style="font-weight: 800; color: #5B1A8C;">03.</td>
+                  <td><strong style="color: #131B4E;">开启奥克兰缘分：</strong>解锁专属线上匹配推荐，优先报名 Viaduct、Newmarket、Parnell 线下精品社交局。</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA 按钮 -->
+          <tr>
+            <td align="center" style="padding: 4px 32px 36px 32px;">
+              <a href="https://yuanclub.co.nz/#events" target="_blank" style="display: inline-block; padding: 14px 32px; border-radius: 14px; background: linear-gradient(110deg, #EC268F 0%, #8C1FA2 60%, #5B1A8C 100%); background-color: #EC268F; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px -4px rgba(236, 38, 143, 0.35);">
+                浏览本月奥克兰线下活动 →
+              </a>
+            </td>
+          </tr>
+
+          <!-- 底部页脚 -->
+          <tr>
+            <td align="center" style="padding: 24px 32px; background-color: #FAF9FC; border-top: 1px solid #F3E8FF; font-size: 12px; line-height: 1.7; color: #4A5178;">
+              <div style="font-weight: 700; color: #131B4E; margin-bottom: 4px;">YuanClub 不期而遇 · Auckland, New Zealand</div>
+              <div>如有任何疑问或需发送转账凭证，请直接回复此邮件或联系 <a href="mailto:hello@yuanclub.co.nz" style="color: #EC268F; text-decoration: none; font-weight: 600;">hello@yuanclub.co.nz</a></div>
+              <div style="margin-top: 8px; color: #94A3B8;">© 2026 YuanClub. All rights reserved. 真诚社交 · 隐私守护</div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

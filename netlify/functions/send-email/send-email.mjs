@@ -1,3 +1,6 @@
+const fs = require("node:fs/promises");
+const path = require("node:path");
+
 export default async (req, context) => {
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method Not Allowed" }), {
@@ -21,9 +24,37 @@ export default async (req, context) => {
     const secretKey = process.env.MAILJET_SECRET_KEY;
     const auth = Buffer.from(`${apiKey}:${secretKey}`).toString("base64");
     const fromEmail='evanmeng1226@gmail.com'
-    const fromName='aaa'
+    const fromName='YuanClub'
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderTemplate(templateStr, vars) {
+      return templateStr.replace(/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/g, (match, key) => {
+        if (Object.prototype.hasOwnProperty.call(vars, key) && vars[key] !== undefined && vars[key] !== null) {
+          return escapeHtml(vars[key]);
+        }
+        return match;
+      });
+    }
+
+    const templatePath = path.join(__dirname,"email-template.html");
+    const rawHtml = await fs.readFile(templatePath, "utf8");
+    const amountNZD=100;
+
+    const finalHtml = renderTemplate(rawHtml, {
+          toName,
+          amountNZD
+        });
 
     const payload = {
+      // SandboxMode:true,
       Messages: [
         {
           From: {
@@ -31,10 +62,8 @@ export default async (req, context) => {
             Name: fromName
           },
           HTMLPart:
-            "<h3>Dear passenger, welcome to Mailjet!</h3><br />May the delivery force be with you!",
-          Subject: "Your email flight plan!",
-          TextPart:
-            "Dear passenger, welcome to Mailjet! May the delivery force be with you!",
+            finalHtml,
+          Subject: "注册成功",
           To: [
             {
               Email: toEmail,
@@ -56,7 +85,6 @@ export default async (req, context) => {
 
     const data = await response.json();
 
-    // 5. 把结果返回给前端
     return new Response(JSON.stringify(data), {
       status: data.status,
       headers: { "Content-Type": "application/json" }
