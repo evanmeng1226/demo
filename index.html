@@ -1326,7 +1326,6 @@
         showToast('申请提交失败，请检查填写信息后重试！', 'warning');
         return;
       }
-      sendEmail({'toEmail':email,'toName':name});
       showToast('会员注册申请已提交，欢迎来到 YuanClub！', 'success');
 
       const name = document.getElementById('regName').value.trim();
@@ -1339,6 +1338,7 @@
       successBox.classList.remove('hidden');
       successText.textContent = `欢迎加入 YuanClub（不期而遇），${name}（${age}岁 · ${area}）！审核与欢迎指引已发送至 ${email}。`;
 
+      sendEmail({'toEmail':email,'toName':name});
       document.getElementById('memberRegisterForm').reset();
     }
 
