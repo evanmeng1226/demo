@@ -490,14 +490,8 @@
               </select>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-brand-navy mb-1.5">常驻区域 *</label>
-              <select id="regArea" onchange="updateRegisterPreview()" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm bg-white">
-                <option value="Auckland">Auckland</option>
-                <option value="Hamilton">Hamilton</option>
-                <option value="Wellington">Wellington</option>
-                <option value="Christchurch">Christchurch</option>
-                <option value="Other">Other</option>
-              </select>
+              <label class="block text-sm font-semibold text-brand-navy mb-1.5">住址 *</label>
+              <input type="text" id="regArea" required placeholder="例如：xxx North Shore, Auckland" oninput="updateRegisterPreview()" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm" />
             </div>
           </div>
 
@@ -509,9 +503,11 @@
             <div>
               <label class="block text-sm font-semibold text-brand-navy mb-1.5">收入区间 *</label>
               <select id="regGoal" onchange="updateRegisterPreview()" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm bg-white">
-                <option value="0 - 100k/年">0 - 100k/年</option>
+                <option value="0 - 50k/年">0 - 50k/年</option>
+                <option value="50k - 100k/年">50k - 100k/年</option>
                 <option value="100k - 200k/年">100k - 200k/年</option>
-                <option value="200k以上/年">200k以上/年</option>
+                <option value="200k - 1000k/年">200k - 1000k/年</option>
+                <option value="1000k以上/年">1000k以上/年</option>
               </select>
             </div>
           </div>
@@ -538,6 +534,7 @@
               <input
                 type="text"
                 id="regWechat"
+                 required 
                 placeholder="请输入微信号"
                 class="w-full h-11 px-4 rounded-xl border border-purple-200 focus:outline-none focus:border-brand-magenta text-sm bg-white"
               />
@@ -565,7 +562,7 @@
 
           <label class="flex items-start gap-2.5 text-xs sm:text-sm text-brand-slate cursor-pointer">
             <input type="checkbox" id="regAgree1" required class="mt-1 rounded border-purple-300 text-brand-magenta focus:ring-brand-magenta" />
-            <span>我承诺填写信息真实有效，遵守 YuanClub 奥克兰社区尊重、真诚与隐私保护准则。</span>
+            <span>我希望收到邮件了解付费会员相关权益和服务，愿意让工作人员联系我。</span>
           </label>
 
           <button type="submit" id="submit" class="w-full py-3.5 rounded-2xl text-base font-semibold text-white brand-gradient-btn shadow-glow">
@@ -902,7 +899,7 @@
         spotsLeft: 4,
         totalSpots: 16,
         ratioText: '限额 16 人 · 小班精聊',
-        image: 'https://lausgumyilmsebgppmjd.supabase.co/storage/v1/object/public/assets/Image_20261217161724_477_95%20(1).jpg',
+        image: 'https://lausgumyilmsebgppmjd.supabase.co/storage/v1/object/public/assets/Image_20261217164220_494_95.jpg',
         fallbackLabel: 'Newmarket Coffee Club',
         summary: 'Yuanclub会员或报名参加12月27 日欢聚奥克兰活动的嘉宾或赞助商,店长免费为其搭配造型服务。',
         dressCode: '干净清爽日常穿搭 · 清淡香气为佳',
