@@ -23,7 +23,7 @@ export default async (req, context) => {
     const apiKey = process.env.MAILJET_API_KEY;
     const secretKey = process.env.MAILJET_SECRET_KEY;
     const auth = Buffer.from(`${apiKey}:${secretKey}`).toString("base64");
-    const fromEmail='evanmeng1226@gmail.com'
+    const fromEmail='info@yuanclub.co.nz'
     const fromName='YuanClub'
 
     function escapeHtml(value) {

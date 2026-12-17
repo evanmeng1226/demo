@@ -172,12 +172,12 @@
               </div>
 
               <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-brand-navy leading-[1.18]">
-                <div>在千帆过尽的奥克兰</div><br>
-                <div>遇见一场<span class="brand-gradient-text">不期而遇</span>的心动</div>
+                <div>在千帆之都的奥克兰</div><br>
+                <div>来一场无限可能的<span class="brand-gradient-text">不期而遇</span></div>
               </h1>
 
               <p class="text-base sm:text-lg text-brand-slate leading-relaxed max-w-xl">
-                <strong>YuanClub（不期而遇）</strong>专为奥克兰华人及多元文化都市单身群体打造。我们融合<strong>严格实名审核</strong>、<strong>精选线下社交局</strong>、<strong>深度线上匹配</strong>与<strong>专业情感陪伴</strong>，让每一次相遇都真实、体面且温暖。
+                <strong>YuanClub（不期而遇）</strong>平台专为新西兰本地的华人及洋人等各族裔单身人群倾情打造，以线下活动为主。精选 <strong>线下整活,社交交友</strong>，结合 <strong>线上推荐，与情感支持，关系梳理，卡点解析 </strong>等助力，让你遇到不期而遇的缘分，这里可能有您的事业贵人，可能有您的客户，可能有您的好朋友，如果缘分到了，也可能有您的心动。
               </p>
 
               <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -192,15 +192,15 @@
               <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-3 border-t border-pink-200/80">
                 <div>
                   <div class="text-xl sm:text-2xl font-extrabold text-brand-navy">100%</div>
-                  <div class="text-xs sm:text-sm text-brand-slate">实名与背景核验</div>
+                  <div class="text-xs sm:text-sm text-brand-slate">实名注册</div>
                 </div>
                 <div>
-                  <div class="text-xl sm:text-2xl font-extrabold text-brand-magenta">18+ 场</div>
-                  <div class="text-xs sm:text-sm text-brand-slate">每月奥克兰精品局</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-brand-magenta">12+ 场</div>
+                  <div class="text-xs sm:text-sm text-brand-slate">月月有活动，周周有安排</div>
                 </div>
                 <div>
-                  <div class="text-xl sm:text-2xl font-extrabold text-brand-violet">86%</div>
-                  <div class="text-xs sm:text-sm text-brand-slate">活动后互换联系方式</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-brand-violet">0 距离</div>
+                  <div class="text-xs sm:text-sm text-brand-slate">线下真实互动</div>
                 </div>
               </div>
             </div>
@@ -219,7 +219,7 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent"></div>
                     <div class="absolute bottom-3 left-3 right-3 text-white">
                       <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-magenta/90 mb-1">Auckland Waterfront</span>
-                      <p class="text-sm font-semibold">周五海港日落社交 · 限额 24 人</p>
+                      <p class="text-sm font-semibold">欢聚Auckland - 圣诞新年午宴party</p>
                     </div>
                   </div>
 
@@ -575,9 +575,6 @@
             提交会员注册申请
           </button>
         </form>
-          <button id="submit111" class="w-full py-3.5 rounded-2xl text-base font-semibold text-white brand-gradient-btn shadow-glow">
-            aaa
-          </button>
 
         <!-- Right Live Preview Card & Submitted Summary -->
         <div class="lg:col-span-5 space-y-6">
@@ -875,11 +872,11 @@
         id: 'evt-viaduct-sunset',
         isHotThisMonth: true,
         category: '户外/海岸线',
-        title: 'Viaduct 海港黄昏漫步与轻社交',
-        dateTime: '2026年12月5日 (周六) 16:30 – 19:00',
-        location: 'Viaduct Harbour / North Wharf, Auckland CBD',
-        address: '21 North Wharf Road, Wynyard Quarter, Auckland 1010',
-        priceNZD: 28,
+        title: '欢聚奥克兰 - 陪你一起过节圣诞新年午宴',
+        dateTime: '2026年12月27日 (周日) 12:00 – 16:00',
+        location: 'Burswood, Auckland',
+        address: '295 Ti Rakau drive, Burswood, Auckland 2013',
+        priceNZD: 44.9,
         spotsLeft: 6,
         totalSpots: 20,
         ratioText: '男女均衡 10:10',
@@ -1291,7 +1288,7 @@
     }
 
     async function sendEmail(payload) {
-      const res = await fetch("http://localhost:8888/.netlify/functions/send-email/", {
+      const res = await fetch("/.netlify/functions/send-email/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -1359,7 +1356,7 @@
 
       document.getElementById('memberRegisterForm').reset();
 
-      sendEmail({'toEmail':'evanmeng1226@gmail.com','toName':'aaa'});
+      sendEmail({'toEmail':email,'toName':name});
     }
 
     function handlePartnerSubmit(event) {
@@ -1412,11 +1409,6 @@
       const rawHash = (window.location.hash || '').replace('#', '');
       const validRoutes = ['home', 'about', 'register', 'events', 'partners'];
       navigateTo(validRoutes.includes(rawHash) ? rawHash : 'home');
-    });
-  
-    
-    document.getElementById("submit111").addEventListener("click", (event) => {
-      sendEmail({'toEmail':'evanmeng1226@gmail.com','toName':'aaa'});
     });
   </script>
 </body>
