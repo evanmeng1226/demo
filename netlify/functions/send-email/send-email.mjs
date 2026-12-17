@@ -20,8 +20,8 @@ export default async (req, context) => {
       );
     }
 
-    const apiKey = process.env.MAILJET_API_KEY;
-    const secretKey = process.env.MAILJET_SECRET_KEY;
+    const apiKey = '26660cdeb5ed78a0b196f80ccce25f70';
+    const secretKey = '14ed818ffacbb6205cc2331929db242e';
     const auth = Buffer.from(`${apiKey}:${secretKey}`).toString("base64");
     const fromEmail='info@yuanclub.co.nz'
     const fromName='YuanClub'
@@ -84,7 +84,6 @@ export default async (req, context) => {
     });
 
     const data = await response.json();
-
     return new Response(JSON.stringify(data), {
       status: data.status,
       headers: { "Content-Type": "application/json" }
